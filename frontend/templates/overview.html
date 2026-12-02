@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary-fixed":"#001f26","on-tertiary-fixed":"#002113","surface":"#0f131d","inverse-surface":"#dfe2f1","surface-container-high":"#262a35","outline-variant":"#3d494c","error-container":"#93000a","on-primary-container":"#00424f","surface-container-highest":"#313540","on-surface":"#dfe2f1","surface-container-lowest":"#0a0e18","on-tertiary-container":"#00452e","tertiary-container":"#1bbd85","on-primary-fixed-variant":"#004e5c","on-primary":"#003640","on-error-container":"#ffdad6","inverse-on-surface":"#2c303b","secondary-fixed":"#e9ddff","tertiary":"#4edea3","inverse-primary":"#00687a","surface-bright":"#353944","error":"#ffb4ab","on-background":"#dfe2f1","secondary-container":"#571bc1","secondary-fixed-dim":"#d0bcff","background":"#0f131d","outline":"#869397","on-secondary-fixed":"#23005c","tertiary-fixed-dim":"#4edea3","surface-tint":"#4cd7f6","primary-container":"#06b6d4","surface-variant":"#313540","surface-dim":"#0f131d","on-error":"#690005","primary-fixed":"#acedff","surface-container-low":"#171b26","on-tertiary-fixed-variant":"#005236","tertiary-fixed":"#6ffbbe","primary":"#4cd7f6","on-secondary-fixed-variant":"#5516be","on-secondary":"#3c0091","surface-container":"#1c1f2a","on-tertiary":"#003824","primary-fixed-dim":"#4cd7f6","secondary":"#d0bcff","on-secondary-container":"#c4abff","on-surface-variant":"#bcc9cd"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"margin-tablet":"1.5rem","space-xs":"0.25rem","gutter-desktop":"1.5rem","space-sm":"0.5rem","space-xl":"2rem","margin-desktop":"2rem",margin:"1rem","space-md":"0.75rem","gutter-mobile":"0.75rem",gutter:"1rem","margin-mobile":"1rem","space-lg":"1.25rem"},fontFamily:{"headline-sm":["Geist"],"body-sm":["Inter"],"headline-md":["Geist"],"label-sm":["Geist"],"body-md":["Inter"],"body-lg":["Inter"],"label-md":["Geist"],"headline-xl-mobile":["Geist"],"headline-lg":["Geist"],"headline-lg-mobile":["Geist"],"label-lg":["Geist"],"code-md":["Geist"],"headline-xl":["Geist"]},fontSize:{"headline-sm":["16px",{lineHeight:"22px",fontWeight:"500"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-md":["20px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"500"}],"label-sm":["10px",{lineHeight:"14px",letterSpacing:"0.06em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"500"}],"headline-xl-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-lg":["28px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"600"}],"headline-lg-mobile":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-lg":["14px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"500"}],"code-md":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-xl":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"600"}]}}}};</script></head><body class="bg-background text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary/20 selection:text-primary"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.5)]"><div class="flex flex-col"><div class="p-space-lg flex items-start gap-space-md bg-surface-container-low"><div class="h-8 w-8 rounded-lg bg-primary/15 flex items-center justify-center shrink-0">
+    <span class="material-symbols-outlined text-primary text-2xl">
+        battery_charging_full
+    </span>
+</div><div class="flex flex-col min-w-0"><div class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate">Quantum Battery RL</div><div class="font-label-sm text-label-sm uppercase tracking-wider text-outline truncate">Intelligent Energy Management</div></div></div><div class="px-space-lg py-space-sm bg-surface-container-low"><div class="flex items-center justify-between px-space-md py-space-xs rounded bg-surface-container-high/60"><div class="flex items-center gap-space-xs"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span></span><span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-medium">Running</span></div><span class="font-code-md text-body-sm text-outline">50Hz Sim Clock</span></div></div><nav class="flex flex-col gap-space-xs p-space-md mt-space-xs" data-active-classes="bg-surface-container text-primary font-medium shadow-[inset_3px_0_0_0_#4cd7f6]"><a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-sm rounded transition-all bg-surface-container text-primary font-medium shadow-[inset_3px_0_0_0_#4cd7f6]" data-path="overview" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-label-lg text-label-lg">Overview</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="live-battery-monitor" href="#"><span class="material-symbols-outlined text-[20px]">battery_charging_full</span><span class="font-label-lg text-label-lg">Live Battery Monitor</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="agent-performance" href="#"><span class="material-symbols-outlined text-[20px]">analytics</span><span class="font-label-lg text-label-lg">Agent Performance</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="quantum-rl-analytics" href="#"><span class="material-symbols-outlined text-[20px]">science</span><span class="font-label-lg text-label-lg">Quantum RL Analytics</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="robustness-analysis" href="#"><span class="material-symbols-outlined text-[20px]">security</span><span class="font-label-lg text-label-lg">Robustness Analysis</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="experiment-results" href="#"><span class="material-symbols-outlined text-[20px]">table_chart</span><span class="font-label-lg text-label-lg">Experiment Results</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="system-configuration" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span class="font-label-lg text-label-lg">System Configuration</span></a></nav></div><div class="p-space-lg bg-surface-container-low flex flex-col gap-space-sm"><div class="flex items-center justify-between"><div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface font-medium truncate">Energy AI Lab • Dr. A. Vance</span><span class="font-code-md text-body-sm text-outline truncate">Run #QRL-2025-04B</span></div></div><div class="flex items-center justify-between pt-space-xs"><a class="font-label-sm text-label-sm uppercase tracking-wider text-outline hover:text-primary transition-colors flex items-center gap-space-xs" href="#"><span class="material-symbols-outlined text-[14px]">download</span>Export</a><a class="font-label-sm text-label-sm uppercase tracking-wider text-outline hover:text-primary transition-colors flex items-center gap-space-xs" href="#"><span class="material-symbols-outlined text-[14px]">menu_book</span>Docs</a><a class="font-label-sm text-label-sm uppercase tracking-wider text-outline hover:text-primary transition-colors flex items-center gap-space-xs" href="#"><span class="material-symbols-outlined text-[14px]">terminal</span>Logs</a></div></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl z-40 px-gutter-desktop flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.2)]"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm font-label-md text-label-md text-outline"><span class="hover:text-on-surface transition-colors cursor-pointer">Quantum Platform</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="text-primary font-medium uppercase tracking-wider text-label-sm">Telemetry Node</span></div><div class="hidden xl:flex items-center gap-space-sm px-space-md py-space-xs rounded bg-surface-container font-code-md text-body-sm text-on-surface-variant"><span class="text-tertiary font-medium">Status: RUNNING</span><span class="text-outline-variant">|</span><span>Step 18/24</span><span class="text-outline-variant">|</span><span>Seed: 4209</span></div></div><div class="flex items-center gap-space-md"><div class="hidden lg:flex items-center rounded bg-surface-container-low p-0.5"><div class="flex items-center gap-space-xs px-space-md py-1 rounded bg-secondary-container/40 text-secondary font-label-sm text-label-sm tracking-wide"><span class="material-symbols-outlined text-[14px] text-secondary">auto_awesome</span><span>Quantum Policy</span></div><button class="px-space-sm py-1 font-label-sm text-label-sm text-outline hover:text-on-surface transition-colors">Classical</button><button class="px-space-sm py-1 font-label-sm text-label-sm text-outline hover:text-on-surface transition-colors">Q-Learn</button></div><div class="hidden 2xl:flex items-center gap-space-xs px-space-md py-1 rounded bg-surface-container font-code-md text-body-sm text-outline"><span class="material-symbols-outlined text-[16px]">schedule</span><span>2025-03-31 18:00 UTC</span></div><div class="flex items-center gap-space-xs"><button class="p-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Pause Simulation"><span class="material-symbols-outlined text-[18px]">pause</span></button><button class="p-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Step Simulation"><span class="material-symbols-outlined text-[18px]">skip_next</span></button><button class="p-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Reset Simulation"><span class="material-symbols-outlined text-[18px]">restart_alt</span></button><button class="flex items-center gap-space-xs px-space-md py-1.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm tracking-wider uppercase hover:bg-primary transition-colors" title="Export Telemetry"><span class="material-symbols-outlined text-[16px]">ios_share</span><span class="hidden sm:inline">Telemetry</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 w-full flex-1 bg-surface px-gutter-desktop py-space-xl"><div class="flex flex-col w-full gap-space-lg">
+<!-- 1. Top Summary Banner -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low p-space-md lg:p-space-lg shadow-xl">
+<div class="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-primary/5 blur-3xl pointer-events-none"></div>
+<div class="absolute left-1/3 -bottom-20 w-72 h-72 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col xl:flex-row items-start xl:items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-space-md sm:gap-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse shadow-[0_0_8px_currentColor]"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Operation Mode</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Peak Shaving & Arbitrage</span>
+</div>
+</div>
+<div class="h-8 w-px bg-surface-container-highest hidden sm:block"></div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-secondary">psychology</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Active Policy</span>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-secondary">Quantum Policy</span>
+<span class="px-1.5 py-0.5 rounded bg-secondary-container/40 text-secondary-fixed text-[10px] font-mono font-medium">VQC 4-Qubit • 2L</span>
+</div>
+</div>
+</div>
+<div class="h-8 w-px bg-surface-container-highest hidden md:block"></div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">schedule</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Sim Clock</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-mono">Day 14, 18:00 <span class="text-error text-body-sm font-sans font-medium">(Peak Tier)</span></span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md w-full xl:w-auto justify-between xl:justify-end pt-space-xs xl:pt-0">
+<div class="flex items-center gap-space-xs px-space-md py-1 rounded bg-surface-container font-code-md text-body-sm text-on-surface-variant">
+<span class="text-outline">Exp:</span>
+<span class="text-primary font-medium">#EXP-7721</span>
+<span class="text-outline-variant">•</span>
+<span class="text-outline">Mar 31, 17:45 UTC</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-space-md py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">tune</span>
+<span>Controls</span>
+</button>
+<button class="px-space-md py-1 rounded bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md transition-colors flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+<span>Force Step</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. KPI Cards Grid (6 cards) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-space-md">
+<!-- KPI 1: SOC -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between shadow-md relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Battery SOC</span>
+<span class="material-symbols-outlined text-[18px] text-primary">battery_charging_full</span>
+</div>
+<div class="my-space-sm flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-primary font-mono tracking-tight">68.4</span>
+<span class="font-body-md text-body-md text-on-surface-variant font-mono">%</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-tertiary flex items-center gap-0.5 text-[11px] font-mono">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> Target: 70%
+        </span>
+<svg class="w-14 h-4 text-primary" fill="none" viewbox="0 0 56 16">
+<path d="M1 12L12 10L24 13L36 6L46 8L55 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+</div>
+</div>
+<!-- KPI 2: Price -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between shadow-md relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Grid Tariff</span>
+<span class="material-symbols-outlined text-[18px] text-error">trending_up</span>
+</div>
+<div class="my-space-sm flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-on-surface font-mono tracking-tight">$0.384</span>
+<span class="font-body-sm text-body-sm text-outline font-mono">/kWh</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-error bg-error-container/20 px-1 py-0.2 rounded text-[11px] font-mono flex items-center">
+          +14.2% <span class="material-symbols-outlined text-[12px]">arrow_upward</span>
+</span>
+<span class="text-outline text-[11px] font-mono">Tier 3 Peak</span>
+</div>
+</div>
+<!-- KPI 3: Demand -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between shadow-md relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Microgrid Demand</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">bolt</span>
+</div>
+<div class="my-space-sm flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-on-surface font-mono tracking-tight">4.82</span>
+<span class="font-body-md text-body-md text-outline font-mono">MW</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-tertiary bg-tertiary-container/20 px-1 py-0.2 rounded text-[11px] font-mono flex items-center">
+          +8.5% <span class="material-symbols-outlined text-[12px]">arrow_upward</span>
+</span>
+<span class="text-outline text-[11px] font-mono">Elevated</span>
+</div>
+</div>
+<!-- KPI 4: Net Power -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between shadow-md relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Net Discharge</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">flash_on</span>
+</div>
+<div class="my-space-sm flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-secondary font-mono tracking-tight">-1.25</span>
+<span class="font-body-md text-body-md text-outline font-mono">MW</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-secondary-fixed bg-secondary-container/30 px-1 py-0.2 rounded text-[11px] font-mono">
+          Eff. 94.2%
+        </span>
+<span class="text-tertiary text-[11px] font-mono">Arbitraging</span>
+</div>
+</div>
+<!-- KPI 5: Cum. Reward -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between shadow-md relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Day's Reward</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">military_tech</span>
+</div>
+<div class="my-space-sm flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-tertiary font-mono tracking-tight">+142.8</span>
+<span class="font-body-sm text-body-sm text-outline font-mono">pts</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-primary text-[11px] font-mono">Rank #1 (Best)</span>
+<span class="text-outline text-[11px] font-mono">+24.4 vs Neural</span>
+</div>
+</div>
+<!-- KPI 6: Terminal Success -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between shadow-md relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Constraint Stability</span>
+<span class="material-symbols-outlined text-[18px] text-primary">verified</span>
+</div>
+<div class="my-space-sm flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-on-surface font-mono tracking-tight">98.4</span>
+<span class="font-body-md text-body-md text-outline font-mono">%</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-tertiary text-[11px] font-mono">500 Ep Avg</span>
+<span class="text-outline text-[11px] font-mono">±0.8% var</span>
+</div>
+</div>
+</div>
+<!-- 3. Central Interactive Battery Visualization & Market Overview (5:7 ratio) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-stretch">
+<!-- Left Column (5 Cols): Illuminated Battery Physical Chamber -->
+<div class="lg:col-span-5 bg-surface-container-low rounded-xl p-space-lg shadow-xl flex flex-col justify-between relative overflow-hidden">
+<!-- Glow ambient background -->
+<div class="absolute -left-10 top-1/4 w-48 h-48 rounded-full bg-primary/10 blur-2xl pointer-events-none"></div>
+<div class="absolute right-0 bottom-10 w-48 h-48 rounded-full bg-secondary/10 blur-2xl pointer-events-none"></div>
+<!-- Header -->
+<div class="flex items-center justify-between mb-space-md z-10">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Physical Subsystem</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">LFP Energy Storage Vessel</h2>
+</div>
+<div class="flex items-center gap-space-xs px-2 py-0.5 rounded-full bg-secondary-container/30 text-secondary font-mono text-[11px] font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+<span>DISCHARGING</span>
+</div>
+</div>
+<!-- Vessel Visual Container -->
+<div class="relative flex items-center justify-center py-space-sm z-10">
+<!-- Physical Battery Vessel Shell -->
+<div class="relative w-48 sm:w-56 h-72 rounded-2xl bg-surface-container-lowest p-2 shadow-2xl flex flex-col items-center justify-between">
+<!-- Top Terminal cap / Anode-Cathode -->
+<div class="absolute -top-3 w-20 h-3 rounded-t-md bg-surface-container-highest flex justify-around px-2">
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_6px_#4cd7f6]"></span>
+<span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_6px_#d0bcff]"></span>
+</div>
+<!-- Glass Chamber Interior -->
+<div class="relative w-full h-full rounded-xl bg-surface-container overflow-hidden flex flex-col justify-end">
+<!-- Quantum Grid Markings on glass -->
+<div class="absolute inset-0 flex flex-col justify-between p-2 pointer-events-none opacity-20">
+<div class="w-full border-b border-primary/40 text-[9px] font-mono text-outline">100% (10.0 MWh)</div>
+<div class="w-full border-b border-primary/40 text-[9px] font-mono text-outline">75% (7.5 MWh)</div>
+<div class="w-full border-b border-primary/40 text-[9px] font-mono text-outline">50% (5.0 MWh)</div>
+<div class="w-full border-b border-primary/40 text-[9px] font-mono text-outline">25% (2.5 MWh)</div>
+<div class="w-full text-[9px] font-mono text-outline">0% (0.0 MWh)</div>
+</div>
+<!-- Fluid Liquid Level (68.4%) -->
+<div class="relative w-full bg-gradient-to-t from-primary/30 via-primary/50 to-primary-container transition-all duration-700 ease-out shadow-[0_0_24px_rgba(76,215,246,0.3)]" style="height: 68.4%;">
+<!-- Top meniscus glow -->
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-primary-fixed shadow-[0_0_12px_#acedff]"></div>
+<!-- Subtle animated energy bubbles -->
+<div class="absolute bottom-2 left-4 w-1.5 h-1.5 rounded-full bg-primary-fixed opacity-75 animate-bounce"></div>
+<div class="absolute bottom-6 right-6 w-2 h-2 rounded-full bg-secondary-fixed opacity-60 animate-pulse"></div>
+<div class="absolute bottom-16 left-12 w-1 h-1 rounded-full bg-primary-fixed opacity-90 animate-ping"></div>
+<!-- Internal SOC Display inside liquid -->
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+<span class="font-headline-xl text-headline-xl font-mono text-on-primary-fixed font-bold tracking-tight">68.4%</span>
+<span class="text-[11px] font-mono text-on-primary-fixed-variant uppercase font-semibold">SOC Level</span>
+</div>
+</div>
+</div>
+<!-- Bottom Base Cap -->
+<div class="w-full py-1 text-center font-mono text-[10px] text-outline tracking-wider uppercase">
+            Nominal Cap: 10.00 MWh
+          </div>
+</div>
+<!-- Telemetry callout chips beside vessel -->
+<div class="hidden sm:flex flex-col gap-space-sm ml-space-md font-mono">
+<div class="p-2 rounded bg-surface-container text-left shadow-sm">
+<span class="text-[10px] text-outline uppercase block">Active Power</span>
+<span class="text-headline-sm font-semibold text-secondary">-1.25 MW</span>
+<span class="text-[10px] text-on-surface-variant block">Discharging to grid</span>
+</div>
+<div class="p-2 rounded bg-surface-container text-left shadow-sm">
+<span class="text-[10px] text-outline uppercase block">Remaining</span>
+<span class="text-headline-sm font-semibold text-primary">6.84 MWh</span>
+<span class="text-[10px] text-on-surface-variant block">5.47 hrs at curr. rate</span>
+</div>
+<div class="p-2 rounded bg-surface-container text-left shadow-sm">
+<span class="text-[10px] text-outline uppercase block">Cell Health (SOH)</span>
+<span class="text-headline-sm font-semibold text-tertiary">99.2%</span>
+<span class="text-[10px] text-on-surface-variant block">Cycles: 412 / 6000</span>
+</div>
+</div>
+</div>
+<!-- Operational State Selector & Footer Readouts -->
+<div class="mt-space-md pt-space-md bg-surface-container-lowest/60 p-space-md rounded-lg z-10">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Operational Mode</span>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline opacity-60">Charge</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline opacity-60">Idle</span>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-secondary-fixed font-semibold shadow-[0_0_8px_rgba(208,188,255,0.3)]">Discharge</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-space-xs text-center font-mono">
+<div class="bg-surface-container p-1.5 rounded">
+<span class="text-[10px] text-outline block">Temp</span>
+<span class="text-label-md text-on-surface font-medium">24.8 °C</span>
+</div>
+<div class="bg-surface-container p-1.5 rounded">
+<span class="text-[10px] text-outline block">Max Pwr</span>
+<span class="text-label-md text-on-surface font-medium">±2.50 MW</span>
+</div>
+<div class="bg-surface-container p-1.5 rounded">
+<span class="text-[10px] text-outline block">C-Rate</span>
+<span class="text-label-md text-primary font-medium">0.125 C</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (7 Cols): Synchronized 24-Hour Energy Market & Tariff Charts -->
+<div class="lg:col-span-7 bg-surface-container-low rounded-xl p-space-lg shadow-xl flex flex-col justify-between">
+<!-- Chart Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs mb-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Market Intelligence & Dispatch</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">24-Hour Day-Ahead Profile & RL Action</h2>
+</div>
+<!-- Legend Badges -->
+<div class="flex flex-wrap items-center gap-space-xs font-mono text-[11px]">
+<span class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-error">
+<span class="w-2 h-0.5 bg-error"></span> Tariff ($/kWh)
+          </span>
+<span class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-tertiary">
+<span class="w-2 h-0.5 bg-tertiary"></span> Demand (MW)
+          </span>
+<span class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Agent Discharge
+          </span>
+</div>
+</div>
+<!-- Multi-Series SVG Chart -->
+<div class="relative w-full h-64 sm:h-72 bg-surface-container-lowest rounded-lg p-space-md flex flex-col justify-between">
+<!-- Time Window Period Bands -->
+<div class="absolute inset-y-0 left-0 right-0 flex pointer-events-none px-8 py-4">
+<!-- Off Peak Valley: 00:00 to 07:00 (approx 29%) -->
+<div class="h-full bg-tertiary/5 rounded-l flex items-start justify-center pt-1" style="width: 29.1%;">
+<span class="text-[10px] font-mono text-tertiary/70 uppercase">Off-Peak (Charge)</span>
+</div>
+<!-- Mid Peak: 07:00 to 17:00 (approx 41.7%) -->
+<div class="h-full bg-primary/5 flex items-start justify-center pt-1" style="width: 41.7%;">
+<span class="text-[10px] font-mono text-outline/60 uppercase">Mid-Peak</span>
+</div>
+<!-- Critical Peak: 17:00 to 21:00 (approx 16.7%) -->
+<div class="h-full bg-error/10 border-x border-error/20 flex items-start justify-center pt-1" style="width: 16.7%;">
+<span class="text-[10px] font-mono text-error font-medium uppercase">Peak Tier ($0.38)</span>
+</div>
+<!-- Night: 21:00 to 24:00 (approx 12.5%) -->
+<div class="h-full bg-tertiary/5 rounded-r flex items-start justify-center pt-1" style="width: 12.5%;">
+<span class="text-[10px] font-mono text-tertiary/70 uppercase">Off-Peak</span>
+</div>
+</div>
+<!-- SVG Line Graphics -->
+<svg class="w-full h-full relative z-10 overflow-visible" preserveaspectratio="none" viewbox="0 0 700 200">
+<!-- Grid lines -->
+<line stroke="#313540" stroke-dasharray="2 4" stroke-width="0.5" x1="0" x2="700" y1="40" y2="40"></line>
+<line stroke="#313540" stroke-dasharray="2 4" stroke-width="0.5" x1="0" x2="700" y1="90" y2="90"></line>
+<line stroke="#313540" stroke-dasharray="2 4" stroke-width="0.5" x1="0" x2="700" y1="140" y2="140"></line>
+<!-- Area under Demand curve -->
+<polygon fill="rgba(78, 222, 163, 0.08)" points="0,170 30,165 70,160 120,155 180,140 230,120 280,110 340,115 400,105 450,95 495,60 525,50 560,65 583,90 640,140 700,165 700,195 0,195"></polygon>
+<!-- Area under Price curve -->
+<polygon fill="rgba(255, 180, 171, 0.08)" points="0,180 50,185 100,185 150,180 200,150 250,120 300,125 350,120 400,115 450,100 495,25 525,20 560,35 583,95 640,160 700,180 700,195 0,195"></polygon>
+<!-- Demand MW Line (Tertiary: #4edea3) -->
+<path d="M0,170 C50,165 100,160 150,150 C200,140 250,115 300,115 C350,115 400,105 450,90 C480,75 510,50 540,55 C570,60 620,120 700,165" fill="none" stroke="#4edea3" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Tariff $/kWh Line (Error: #ffb4ab) -->
+<path d="M0,180 C60,185 120,185 180,170 C240,150 280,125 340,120 C400,115 450,105 490,40 C515,20 540,25 570,60 C610,120 650,165 700,180" fill="none" stroke="#ffb4ab" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Current Time Vertical Marker at Hour 18:00 (18 / 24 = 75% => x = 525) -->
+<g>
+<line class="animate-pulse" stroke="#acedff" stroke-dasharray="4 4" stroke-width="2" x1="525" x2="525" y1="0" y2="195"></line>
+<!-- Pulsing current node on price -->
+<circle class="shadow-[0_0_12px_#06b6d4]" cx="525" cy="22" fill="#06b6d4" r="6" stroke="#acedff" stroke-width="2"></circle>
+<!-- Pulsing current node on demand -->
+<circle cx="525" cy="52" fill="#4edea3" r="5" stroke="#acedff" stroke-width="1.5"></circle>
+<!-- Active action indicator (Discharge pill) -->
+<rect fill="#571bc1" height="24" opacity="0.95" rx="4" width="100" x="475" y="65"></rect>
+<text fill="#e9ddff" font-family="Geist" font-size="10" font-weight="600" letter-spacing="0.05em" text-anchor="middle" x="525" y="81">ACTION: -1.25MW</text>
+</g>
+</svg>
+<!-- Dynamic Live Hover Card / Time Marker Badge -->
+<div class="absolute top-12 left-1/2 sm:left-[64%] -translate-x-1/2 bg-surface-container-high/95 backdrop-blur-md rounded-lg p-space-sm shadow-2xl border-none z-20 pointer-events-none">
+<div class="flex items-center gap-space-xs text-[11px] font-mono text-outline pb-1 border-b border-surface-container-highest">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Hr 18:00 (Current Step)</span>
+</div>
+<div class="grid grid-cols-2 gap-x-3 gap-y-1 pt-1 font-mono text-[11px]">
+<span class="text-outline">Tariff:</span>
+<span class="text-error font-semibold text-right">$0.384 / kWh</span>
+<span class="text-outline">Demand:</span>
+<span class="text-tertiary font-semibold text-right">4.82 MW</span>
+<span class="text-outline">Policy:</span>
+<span class="text-secondary font-semibold text-right">DISCHARGE</span>
+</div>
+</div>
+<!-- X-Axis Hours Scale -->
+<div class="flex justify-between items-center text-[10px] font-mono text-outline pt-2 z-10">
+<span>00:00</span>
+<span>04:00</span>
+<span>08:00</span>
+<span>12:00</span>
+<span>16:00</span>
+<span class="text-primary font-bold">18:00 (NOW)</span>
+<span>20:00</span>
+<span>23:00</span>
+</div>
+</div>
+<!-- Bottom Context Bar -->
+<div class="mt-space-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm text-body-sm font-body-sm text-on-surface-variant bg-surface-container p-space-sm rounded-lg">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-tertiary">energy_savings_leaf</span>
+<span>Net Microgrid Arbitrage Today: <span class="text-on-surface font-mono font-medium">+$480.00 USD</span></span>
+</div>
+<div class="flex items-center gap-space-sm font-mono text-body-sm">
+<span class="text-outline">Valley Charge: <span class="text-on-surface">$0.082</span></span>
+<span class="text-outline">|</span>
+<span class="text-outline">Spread: <span class="text-tertiary font-medium">+$0.302/kWh</span></span>
+</div>
+</div>
+</div>
+</div>
+<!-- 4. Real-time Agent Decision & Reasoning Panel -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-xl relative overflow-hidden">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pb-space-md border-b border-surface-container-highest">
+<div>
+<div class="flex items-center gap-space-sm">
+<span class="px-2 py-0.5 rounded bg-secondary-container/50 text-secondary text-label-sm font-label-sm uppercase tracking-wider font-semibold">Active RL Decision Matrix</span>
+<span class="font-mono text-body-sm text-outline">Step 18/24 • Seed 4209</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1">Variational Quantum Policy Inference</h3>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="text-body-sm text-outline font-body-sm">Policy Entropy:</span>
+<span class="font-mono text-body-sm text-primary font-medium">0.24 bits</span>
+<span class="h-4 w-px bg-surface-container-highest"></span>
+<span class="text-body-sm text-outline font-body-sm">VQC Fidelity:</span>
+<span class="font-mono text-body-sm text-tertiary font-medium">99.78%</span>
+</div>
+</div>
+<!-- Inner 3-Column Decision Layout -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg pt-space-lg">
+<!-- Observation Vector Block -->
+<div class="flex flex-col justify-between bg-surface-container p-space-md rounded-lg">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block mb-space-xs">Normalized State Observation Vector <span class="font-mono text-primary">[S_t]</span></span>
+<div class="space-y-space-xs font-mono text-body-sm mt-space-sm">
+<div class="flex justify-between py-1 bg-surface-container-high/40 px-2 rounded">
+<span class="text-outline">SOC (Norm):</span>
+<span class="text-on-surface font-semibold">0.684</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-high/40 px-2 rounded">
+<span class="text-outline">Price ($/kWh):</span>
+<span class="text-error font-semibold">$0.384</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-high/40 px-2 rounded">
+<span class="text-outline">Demand (MW):</span>
+<span class="text-tertiary font-semibold">4.820</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-high/40 px-2 rounded">
+<span class="text-outline">Hour Sin/Cos:</span>
+<span class="text-on-surface font-semibold">[0.707, -0.707]</span>
+</div>
+</div>
+</div>
+<div class="pt-space-sm text-[11px] font-mono text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">memory</span>
+          Mapped onto 4-qubit Bloch Sphere via RY-RZ gates
+        </div>
+</div>
+<!-- Action Probability Distribution -->
+<div class="flex flex-col justify-between bg-surface-container p-space-md rounded-lg">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block mb-space-xs">Action Softmax Distribution <span class="font-mono text-secondary">π(•|S_t)</span></span>
+<div class="space-y-space-sm mt-space-md">
+<!-- Charge -->
+<div>
+<div class="flex justify-between text-body-sm font-mono mb-1">
+<span class="text-outline">a_0: CHARGE (+1.5 MW)</span>
+<span class="text-on-surface">4.2%</span>
+</div>
+<div class="w-full h-2 rounded bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary rounded" style="width: 4.2%;"></div>
+</div>
+</div>
+<!-- Hold -->
+<div>
+<div class="flex justify-between text-body-sm font-mono mb-1">
+<span class="text-outline">a_1: IDLE / HOLD (0.0 MW)</span>
+<span class="text-on-surface">8.6%</span>
+</div>
+<div class="w-full h-2 rounded bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-outline rounded" style="width: 8.6%;"></div>
+</div>
+</div>
+<!-- Discharge -->
+<div>
+<div class="flex justify-between text-body-sm font-mono mb-1">
+<span class="text-secondary font-bold">a_2: DISCHARGE (-1.25 MW)</span>
+<span class="text-secondary font-bold">87.2%</span>
+</div>
+<div class="w-full h-2.5 rounded bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-secondary rounded shadow-[0_0_8px_#d0bcff]" style="width: 87.2%;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-md p-space-xs bg-secondary-container/20 rounded flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Chosen Execution</span>
+<span class="px-2 py-0.5 rounded bg-secondary text-on-secondary font-mono text-[11px] font-bold">DISCHARGE -1.25 MW</span>
+</div>
+</div>
+<!-- Reward Expectation & Reasoning Breakdown -->
+<div class="flex flex-col justify-between bg-surface-container p-space-md rounded-lg">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block mb-space-xs">Reward Decomposition & Rationale</span>
+<div class="my-space-sm p-space-sm bg-surface-container-high/60 rounded">
+<div class="flex justify-between items-center font-mono">
+<span class="text-body-sm text-on-surface">Total Step Reward:</span>
+<span class="font-headline-sm text-headline-sm text-tertiary font-bold">+12.45 Rwd</span>
+</div>
+<div class="flex justify-between items-center text-[11px] font-mono text-outline mt-1">
+<span>Arbitrage Gain: <span class="text-tertiary">+$480.00</span></span>
+<span>Cell Wear Cost: <span class="text-error">-$18.20</span></span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            High electricity price (<span class="text-error font-mono font-medium">$0.384/kWh</span>) with elevated grid demand triggers maximum economic discharge. Battery releases energy stored during the nocturnal off-peak valley (<span class="text-primary font-mono font-medium">$0.082/kWh</span>), while preserving a 68.4% reserve buffer well within terminal safety boundaries (70.0% by hr 24).
+          </p>
+</div>
+<div class="pt-space-xs flex items-center gap-space-xs text-[11px] font-mono text-outline">
+<span class="material-symbols-outlined text-[14px] text-tertiary">shield</span>
+<span>Terminal Constraint Margin: +1.6% safe threshold</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 5. Quick Agent Snapshot Comparative Table -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-xl flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Multi-Agent Benchmarks</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Policy Performance Comparison (Episode 14)</h3>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-mono text-body-sm text-outline">Updated at 18:00 UTC</span>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left font-mono text-body-sm">
+<thead>
+<tr class="text-label-sm font-label-sm uppercase tracking-wider text-outline bg-surface-container/60 rounded">
+<th class="py-space-sm px-space-md">Agent Architecture</th>
+<th class="py-space-sm px-space-md">Current Action</th>
+<th class="py-space-sm px-space-md text-right">Cumulative Reward</th>
+<th class="py-space-sm px-space-md text-right">Day's Net Arbitrage</th>
+<th class="py-space-sm px-space-md text-right">Terminal SOC Success</th>
+<th class="py-space-sm px-space-md text-center">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-highest/50">
+<!-- Row 1: Quantum Policy (Active) -->
+<tr class="bg-secondary-container/10 hover:bg-secondary-container/20 transition-colors">
+<td class="py-space-md px-space-md flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary shadow-[0_0_8px_#d0bcff]"></span>
+<div>
+<span class="font-headline-sm text-headline-sm text-secondary font-semibold font-sans">Quantum Policy (VQC 4Q)</span>
+<span class="block text-[11px] text-outline">Hybrid Variational Quantum Eigensolver + PPO</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-secondary-container text-secondary-fixed text-[11px] font-semibold">DISCHARGE -1.25 MW</span>
+</td>
+<td class="py-space-md px-space-md text-right text-tertiary font-bold">+142.80</td>
+<td class="py-space-md px-space-md text-right text-on-surface font-semibold">+$480.00</td>
+<td class="py-space-md px-space-md text-right text-tertiary font-medium">98.4%</td>
+<td class="py-space-md px-space-md text-center">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-sans text-label-sm font-medium">ACTIVE • OPTIMAL</span>
+</td>
+</tr>
+<!-- Row 2: Classical Neural (PPO) -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-space-md px-space-md flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<div>
+<span class="font-sans font-medium text-on-surface">Classical Neural (MLP PPO)</span>
+<span class="block text-[11px] text-outline">3 Layers (256-128-64), Adam lr=3e-4</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant text-[11px]">DISCHARGE -0.95 MW</span>
+</td>
+<td class="py-space-md px-space-md text-right text-on-surface font-medium">+118.40</td>
+<td class="py-space-md px-space-md text-right text-on-surface">+$412.30</td>
+<td class="py-space-md px-space-md text-right text-on-surface">94.1%</td>
+<td class="py-space-md px-space-md text-center">
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-outline font-sans text-label-sm">STANDBY</span>
+</td>
+</tr>
+<!-- Row 3: Deep Q-Learning -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-space-md px-space-md flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span>
+<div>
+<span class="font-sans font-medium text-on-surface">Deep Q-Learning (DQN)</span>
+<span class="block text-[11px] text-outline">Double DQN with Prioritized Experience Replay</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant text-[11px]">DISCHARGE -1.50 MW</span>
+</td>
+<td class="py-space-md px-space-md text-right text-on-surface font-medium">+94.60</td>
+<td class="py-space-md px-space-md text-right text-on-surface">+$378.10</td>
+<td class="py-space-md px-space-md text-right text-error font-medium">86.2%</td>
+<td class="py-space-md px-space-md text-center">
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-outline font-sans text-label-sm">STANDBY</span>
+</td>
+</tr>
+<!-- Row 4: Rule-Based Baseline -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-space-md px-space-md flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+<div>
+<span class="font-sans font-medium text-on-surface">Rule-Based Threshold</span>
+<span class="block text-[11px] text-outline">Fixed Peak Cutoff: Discharge if Tariff > $0.30</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant text-[11px]">DISCHARGE -1.00 MW</span>
+</td>
+<td class="py-space-md px-space-md text-right text-outline">+72.10</td>
+<td class="py-space-md px-space-md text-right text-on-surface">+$310.50</td>
+<td class="py-space-md px-space-md text-right text-outline">91.0%</td>
+<td class="py-space-md px-space-md text-center">
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-outline font-sans text-label-sm">BENCHMARK</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Comparative Footnote Summary -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between text-body-sm font-body-sm text-outline pt-space-xs border-t border-surface-container-highest">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">auto_graph</span>
+<span>Quantum Policy delivers <span class="text-tertiary font-mono font-medium">+20.6%</span> higher episodic reward than Classical MLP with tighter constraint preservation.</span>
+</div>
+<div class="flex items-center gap-space-sm mt-space-xs sm:mt-0">
+<button class="text-primary hover:text-primary-fixed transition-colors font-label-md text-label-md flex items-center gap-0.5">
+<span>Full Model Evaluation Report</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>
