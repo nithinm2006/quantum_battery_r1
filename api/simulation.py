@@ -1,18 +1,53 @@
 
-from flask import Blueprint, jsonify, request
-from env.battery_env import BatteryEnv
+from pathlib import Path
+
 import numpy as np
+from flask import Blueprint, jsonify, request
+
+from env.battery_env import BatteryEnv
+from agents.quantum_policy import QuantumPolicy
+
 
 simulation_bp = Blueprint("simulation", __name__)
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+QUANTUM_WEIGHTS_PATH = (
+    PROJECT_ROOT / "models" / "quantum_policy_best_weights.npy"
+)
 
 # Simulation state
 env = None
 current_observation = None
+
 episode_reward = 0.0
 total_energy_cost = 0.0
 episode_steps = 0
 last_info = None
 is_finished = False
+
+# Quantum agent
+quantum_policy = None
+
+
+def load_quantum_policy():
+    """Load the best trained Quantum Policy checkpoint."""
+    global quantum_policy
+
+    if quantum_policy is not None:
+        return quantum_policy
+
+    if not QUANTUM_WEIGHTS_PATH.exists():
+        raise FileNotFoundError(
+            f"Quantum weights not found: {QUANTUM_WEIGHTS_PATH}"
+        )
+
+    policy = QuantumPolicy()
+    weights = np.load(QUANTUM_WEIGHTS_PATH, allow_pickle=False)
+    policy.set_weights(weights)
+
+    quantum_policy = policy
+
+    return quantum_policy
 
 
 def observation_to_dict(observation):
@@ -33,7 +68,7 @@ def get_state():
     return {
         "hour": hour,
         "soc": float(env.soc),
-        "soc_percentage": float((env.soc / env.capacity) * 100),
+        "soc_percentage": float(env.soc / env.capacity * 100),
         "capacity": float(env.capacity),
         "price": float(env.prices[hour]),
         "demand": float(env.demands[hour]),
@@ -45,6 +80,42 @@ def get_state():
         "last_action": last_info["action"] if last_info else None,
         "last_info": last_info
     }
+
+
+def execute_action(action):
+    """Execute an action and update the shared simulation state."""
+    global current_observation
+    global episode_reward, total_energy_cost
+    global episode_steps, last_info, is_finished
+
+    observation, reward, terminated, truncated, info = env.step(action)
+
+    current_observation = observation
+    episode_reward += float(reward)
+    total_energy_cost += float(info["energy_cost"])
+    episode_steps += 1
+    is_finished = bool(terminated or truncated)
+
+    last_info = {
+        key: value.item() if isinstance(value, np.generic) else value
+        for key, value in info.items()
+    }
+
+    return {
+        "reward": float(reward),
+        "terminated": bool(terminated),
+        "truncated": bool(truncated),
+        "observation": observation_to_dict(observation),
+        "state": get_state()
+    }
+
+
+def action_name(action):
+    return {
+        0: "Charge",
+        1: "Discharge",
+        2: "Hold"
+    }[action]
 
 
 @simulation_bp.route("/api/simulation/start", methods=["POST"])
@@ -59,7 +130,6 @@ def start_simulation():
         capacity = float(data.get("capacity", 100.0))
         max_power = float(data.get("max_power", 25.0))
         initial_soc = float(data.get("initial_soc", 0.5))
-        seed = data.get("seed")
 
         env = BatteryEnv(
             capacity=capacity,
@@ -67,7 +137,7 @@ def start_simulation():
             initial_soc=initial_soc
         )
 
-        current_observation, info = env.reset(seed=seed)
+        current_observation, info = env.reset(seed=data.get("seed"))
 
         episode_reward = 0.0
         total_energy_cost = 0.0
@@ -91,10 +161,6 @@ def start_simulation():
 
 @simulation_bp.route("/api/simulation/step", methods=["POST"])
 def simulation_step():
-    global current_observation
-    global episode_reward, total_energy_cost
-    global episode_steps, last_info, is_finished
-
     if env is None:
         return jsonify({
             "status": "error",
@@ -121,31 +187,13 @@ def simulation_step():
         if action not in (0, 1, 2):
             raise ValueError("Action must be 0, 1 or 2.")
 
-        observation, reward, terminated, truncated, info = env.step(action)
-
-        current_observation = observation
-        episode_reward += float(reward)
-        total_energy_cost += float(info["energy_cost"])
-        episode_steps += 1
-        is_finished = bool(terminated or truncated)
-
-        last_info = {
-            key: value.item() if isinstance(value, np.generic) else value
-            for key, value in info.items()
-        }
+        result = execute_action(action)
 
         return jsonify({
             "status": "success",
-            "action_name": {
-                0: "Charge",
-                1: "Discharge",
-                2: "Hold"
-            }[action],
-            "reward": float(reward),
-            "terminated": bool(terminated),
-            "truncated": bool(truncated),
-            "observation": observation_to_dict(observation),
-            "state": get_state()
+            "action": action,
+            "action_name": action_name(action),
+            **result
         })
 
     except (TypeError, ValueError) as error:
@@ -153,6 +201,56 @@ def simulation_step():
             "status": "error",
             "message": str(error)
         }), 400
+
+
+@simulation_bp.route("/api/simulation/auto-step", methods=["POST"])
+def quantum_auto_step():
+    """Let the trained Quantum Policy select and execute an action."""
+
+    if env is None:
+        return jsonify({
+            "status": "error",
+            "message": "Start a simulation first."
+        }), 400
+
+    if is_finished:
+        return jsonify({
+            "status": "error",
+            "message": "Episode finished. Reset or start a new simulation."
+        }), 400
+
+    try:
+        policy = load_quantum_policy()
+
+        # Get probabilities from the trained quantum circuit.
+        probabilities = policy.action_probabilities(
+            current_observation
+        )
+
+        # Deterministic action selection.
+        action = int(np.argmax(probabilities))
+
+        result = execute_action(action)
+
+        return jsonify({
+            "status": "success",
+            "agent": "Quantum Policy",
+            "model": "Best validation checkpoint",
+            "action": action,
+            "action_name": action_name(action),
+            "action_probabilities": {
+                "charge": float(probabilities[0]),
+                "discharge": float(probabilities[1]),
+                "hold": float(probabilities[2])
+            },
+            **result
+        })
+
+    except (FileNotFoundError, ValueError) as error:
+        return jsonify({
+            "status": "error",
+            "message": str(error)
+        }), 500
 
 
 @simulation_bp.route("/api/simulation/state", methods=["GET"])
@@ -197,3 +295,25 @@ def reset_simulation():
         "observation": observation_to_dict(current_observation),
         "state": get_state()
     })
+
+
+@simulation_bp.route("/api/simulation/agent", methods=["GET"])
+def quantum_agent_status():
+    try:
+        policy = load_quantum_policy()
+
+        return jsonify({
+            "status": "success",
+            "agent": "Quantum Policy",
+            "weights_loaded": True,
+            "weights_path": str(QUANTUM_WEIGHTS_PATH),
+            "weight_shape": list(policy.weights.shape),
+            "trainable_parameters": int(policy.weights.size)
+        })
+
+    except (FileNotFoundError, ValueError) as error:
+        return jsonify({
+            "status": "error",
+            "weights_loaded": False,
+            "message": str(error)
+        }), 500
