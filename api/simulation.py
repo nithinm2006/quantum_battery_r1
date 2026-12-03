@@ -1,0 +1,199 @@
+
+from flask import Blueprint, jsonify, request
+from env.battery_env import BatteryEnv
+import numpy as np
+
+simulation_bp = Blueprint("simulation", __name__)
+
+# Simulation state
+env = None
+current_observation = None
+episode_reward = 0.0
+total_energy_cost = 0.0
+episode_steps = 0
+last_info = None
+is_finished = False
+
+
+def observation_to_dict(observation):
+    return {
+        "soc_normalized": float(observation[0]),
+        "price_normalized": float(observation[1]),
+        "demand_normalized": float(observation[2]),
+        "hour_normalized": float(observation[3])
+    }
+
+
+def get_state():
+    if env is None:
+        return None
+
+    hour = min(env.current_step, 23)
+
+    return {
+        "hour": hour,
+        "soc": float(env.soc),
+        "soc_percentage": float((env.soc / env.capacity) * 100),
+        "capacity": float(env.capacity),
+        "price": float(env.prices[hour]),
+        "demand": float(env.demands[hour]),
+        "max_power": float(env.max_power),
+        "episode_reward": float(episode_reward),
+        "total_energy_cost": float(total_energy_cost),
+        "episode_steps": episode_steps,
+        "is_finished": is_finished,
+        "last_action": last_info["action"] if last_info else None,
+        "last_info": last_info
+    }
+
+
+@simulation_bp.route("/api/simulation/start", methods=["POST"])
+def start_simulation():
+    global env, current_observation
+    global episode_reward, total_energy_cost
+    global episode_steps, last_info, is_finished
+
+    data = request.get_json(silent=True) or {}
+
+    try:
+        capacity = float(data.get("capacity", 100.0))
+        max_power = float(data.get("max_power", 25.0))
+        initial_soc = float(data.get("initial_soc", 0.5))
+        seed = data.get("seed")
+
+        env = BatteryEnv(
+            capacity=capacity,
+            max_power=max_power,
+            initial_soc=initial_soc
+        )
+
+        current_observation, info = env.reset(seed=seed)
+
+        episode_reward = 0.0
+        total_energy_cost = 0.0
+        episode_steps = 0
+        last_info = None
+        is_finished = False
+
+        return jsonify({
+            "status": "success",
+            "message": "Simulation started",
+            "observation": observation_to_dict(current_observation),
+            "state": get_state()
+        })
+
+    except (TypeError, ValueError) as error:
+        return jsonify({
+            "status": "error",
+            "message": str(error)
+        }), 400
+
+
+@simulation_bp.route("/api/simulation/step", methods=["POST"])
+def simulation_step():
+    global current_observation
+    global episode_reward, total_energy_cost
+    global episode_steps, last_info, is_finished
+
+    if env is None:
+        return jsonify({
+            "status": "error",
+            "message": "Start a simulation first."
+        }), 400
+
+    if is_finished:
+        return jsonify({
+            "status": "error",
+            "message": "Episode finished. Reset or start a new simulation."
+        }), 400
+
+    data = request.get_json(silent=True) or {}
+
+    if "action" not in data:
+        return jsonify({
+            "status": "error",
+            "message": "Missing action. Use 0, 1 or 2."
+        }), 400
+
+    try:
+        action = int(data["action"])
+
+        if action not in (0, 1, 2):
+            raise ValueError("Action must be 0, 1 or 2.")
+
+        observation, reward, terminated, truncated, info = env.step(action)
+
+        current_observation = observation
+        episode_reward += float(reward)
+        total_energy_cost += float(info["energy_cost"])
+        episode_steps += 1
+        is_finished = bool(terminated or truncated)
+
+        last_info = {
+            key: value.item() if isinstance(value, np.generic) else value
+            for key, value in info.items()
+        }
+
+        return jsonify({
+            "status": "success",
+            "action_name": {
+                0: "Charge",
+                1: "Discharge",
+                2: "Hold"
+            }[action],
+            "reward": float(reward),
+            "terminated": bool(terminated),
+            "truncated": bool(truncated),
+            "observation": observation_to_dict(observation),
+            "state": get_state()
+        })
+
+    except (TypeError, ValueError) as error:
+        return jsonify({
+            "status": "error",
+            "message": str(error)
+        }), 400
+
+
+@simulation_bp.route("/api/simulation/state", methods=["GET"])
+def simulation_state():
+    if env is None:
+        return jsonify({
+            "status": "error",
+            "message": "No active simulation. Start one first."
+        }), 400
+
+    return jsonify({
+        "status": "success",
+        "state": get_state()
+    })
+
+
+@simulation_bp.route("/api/simulation/reset", methods=["POST"])
+def reset_simulation():
+    global current_observation
+    global episode_reward, total_energy_cost
+    global episode_steps, last_info, is_finished
+
+    if env is None:
+        return jsonify({
+            "status": "error",
+            "message": "Start a simulation first."
+        }), 400
+
+    data = request.get_json(silent=True) or {}
+
+    current_observation, info = env.reset(seed=data.get("seed"))
+
+    episode_reward = 0.0
+    total_energy_cost = 0.0
+    episode_steps = 0
+    last_info = None
+    is_finished = False
+
+    return jsonify({
+        "status": "success",
+        "message": "Simulation reset",
+        "observation": observation_to_dict(current_observation),
+        "state": get_state()
+    })
