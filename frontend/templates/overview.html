@@ -65,11 +65,11 @@
 <!-- KPI 1: SOC -->
 <div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between shadow-md relative overflow-hidden group hover:bg-surface-container transition-all">
 <div class="flex items-start justify-between">
-<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Battery SOC</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Battery SOC · Live</span>
 <span class="material-symbols-outlined text-[18px] text-primary">battery_charging_full</span>
 </div>
 <div class="my-space-sm flex items-baseline gap-space-xs">
-<span class="font-headline-xl text-headline-xl text-primary font-mono tracking-tight">68.4</span>
+<span id="kpi-soc" class="font-headline-xl text-headline-xl text-primary font-mono tracking-tight">—</span>
 <span class="font-body-md text-body-md text-on-surface-variant font-mono">%</span>
 </div>
 <div class="flex items-center justify-between text-body-sm font-body-sm">
@@ -84,11 +84,11 @@
 <!-- KPI 2: Price -->
 <div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between shadow-md relative overflow-hidden group hover:bg-surface-container transition-all">
 <div class="flex items-start justify-between">
-<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Grid Tariff</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Grid Tariff · Live</span>
 <span class="material-symbols-outlined text-[18px] text-error">trending_up</span>
 </div>
 <div class="my-space-sm flex items-baseline gap-space-xs">
-<span class="font-headline-xl text-headline-xl text-on-surface font-mono tracking-tight">$0.384</span>
+<span id="kpi-price" class="font-headline-xl text-headline-xl text-on-surface font-mono tracking-tight">—</span>
 <span class="font-body-sm text-body-sm text-outline font-mono">/kWh</span>
 </div>
 <div class="flex items-center justify-between text-body-sm font-body-sm">
@@ -101,11 +101,11 @@
 <!-- KPI 3: Demand -->
 <div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between shadow-md relative overflow-hidden group hover:bg-surface-container transition-all">
 <div class="flex items-start justify-between">
-<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Microgrid Demand</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Microgrid Demand · Live</span>
 <span class="material-symbols-outlined text-[18px] text-tertiary">bolt</span>
 </div>
 <div class="my-space-sm flex items-baseline gap-space-xs">
-<span class="font-headline-xl text-headline-xl text-on-surface font-mono tracking-tight">4.82</span>
+<span id="kpi-demand" class="font-headline-xl text-headline-xl text-on-surface font-mono tracking-tight">—</span>
 <span class="font-body-md text-body-md text-outline font-mono">MW</span>
 </div>
 <div class="flex items-center justify-between text-body-sm font-body-sm">
@@ -118,11 +118,11 @@
 <!-- KPI 4: Net Power -->
 <div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between shadow-md relative overflow-hidden group hover:bg-surface-container transition-all">
 <div class="flex items-start justify-between">
-<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Net Discharge</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Net Battery Flow · Live</span>
 <span class="material-symbols-outlined text-[18px] text-secondary">flash_on</span>
 </div>
 <div class="my-space-sm flex items-baseline gap-space-xs">
-<span class="font-headline-xl text-headline-xl text-secondary font-mono tracking-tight">-1.25</span>
+<span id="kpi-discharge" class="font-headline-xl text-headline-xl text-secondary font-mono tracking-tight">—</span>
 <span class="font-body-md text-body-md text-outline font-mono">MW</span>
 </div>
 <div class="flex items-center justify-between text-body-sm font-body-sm">
@@ -135,16 +135,16 @@
 <!-- KPI 5: Cum. Reward -->
 <div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between shadow-md relative overflow-hidden group hover:bg-surface-container transition-all">
 <div class="flex items-start justify-between">
-<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Day's Reward</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Best Validation Reward</span>
 <span class="material-symbols-outlined text-[18px] text-tertiary">military_tech</span>
 </div>
 <div class="my-space-sm flex items-baseline gap-space-xs">
-<span class="font-headline-xl text-headline-xl text-tertiary font-mono tracking-tight">+142.8</span>
+<span id="kpi-reward" class="font-headline-xl text-headline-xl text-tertiary font-mono tracking-tight">—</span>
 <span class="font-body-sm text-body-sm text-outline font-mono">pts</span>
 </div>
 <div class="flex items-center justify-between text-body-sm font-body-sm">
-<span class="text-primary text-[11px] font-mono">Rank #1 (Best)</span>
-<span class="text-outline text-[11px] font-mono">+24.4 vs Neural</span>
+<span class="text-primary text-[11px] font-mono">From training history</span>
+<span class="text-outline text-[11px] font-mono">Best recorded value</span>
 </div>
 </div>
 <!-- KPI 6: Terminal Success -->
@@ -154,15 +154,47 @@
 <span class="material-symbols-outlined text-[18px] text-primary">verified</span>
 </div>
 <div class="my-space-sm flex items-baseline gap-space-xs">
-<span class="font-headline-xl text-headline-xl text-on-surface font-mono tracking-tight">98.4</span>
+<span id="kpi-stability" class="font-headline-xl text-headline-xl text-on-surface font-mono tracking-tight">—</span>
 <span class="font-body-md text-body-md text-outline font-mono">%</span>
 </div>
 <div class="flex items-center justify-between text-body-sm font-body-sm">
-<span class="text-tertiary text-[11px] font-mono">500 Ep Avg</span>
-<span class="text-outline text-[11px] font-mono">±0.8% var</span>
+<span class="text-tertiary text-[11px] font-mono">Experiment Result</span>
+<span class="text-outline text-[11px] font-mono">Terminal SOC success</span>
 </div>
 </div>
 </div>
+<!-- Live Quantum Simulation Controls -->
+<section class="bg-surface-container-low rounded-xl p-space-lg shadow-xl border border-primary/20" aria-label="Live quantum simulation">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+    <div class="flex flex-col gap-1">
+      <div class="flex items-center gap-space-sm"><span class="w-2 h-2 rounded-full bg-tertiary" id="live-status-dot"></span><span class="font-label-sm uppercase tracking-wider text-tertiary" id="live-status">CONNECTING TO SIMULATION</span></div>
+      <h2 class="font-headline-md text-headline-md">Live Quantum Policy Control</h2>
+      <p class="text-body-sm text-outline">Actions are executed by the trained best-validation checkpoint in BatteryEnv.</p>
+      <p id="live-message" class="text-body-sm text-outline mt-1" role="status">Initialising 24-hour episode…</p>
+    </div>
+    <div class="flex flex-wrap gap-space-sm">
+      <button id="live-start" class="px-4 py-2 rounded bg-primary-container text-on-primary-container font-label-md hover:bg-primary transition-colors">▶ Run Agent</button>
+      <button id="live-step" class="px-4 py-2 rounded bg-surface-container-high text-on-surface font-label-md hover:bg-surface-bright transition-colors">Step</button>
+      <button id="live-pause" class="px-4 py-2 rounded bg-surface-container-high text-on-surface font-label-md hover:bg-surface-bright transition-colors" disabled>Pause</button>
+      <button id="live-reset" class="px-4 py-2 rounded bg-surface-container-high text-on-surface font-label-md hover:bg-surface-bright transition-colors">Reset</button>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg mt-space-lg">
+    <div class="bg-surface-container rounded-lg p-space-md">
+      <div class="flex items-center justify-between"><span class="font-label-sm uppercase tracking-wider text-outline">Latest agent decision</span><span class="text-xs text-outline font-mono" id="live-step-count">Step 0 / 24</span></div>
+      <div class="flex items-end justify-between mt-2"><span id="live-action" class="font-headline-xl text-headline-xl text-primary">—</span><span class="text-body-sm text-outline" id="live-hour">Hour 0</span></div>
+      <div class="text-body-sm text-outline mt-1">Step reward: <strong id="live-step-reward" class="text-on-surface">—</strong></div>
+    </div>
+    <div class="bg-surface-container rounded-lg p-space-md">
+      <span class="font-label-sm uppercase tracking-wider text-outline">Quantum action probabilities</span>
+      <div class="mt-3 space-y-3">
+        <div><div class="flex justify-between text-body-sm"><span>Charge</span><strong id="prob-charge">—</strong></div><div class="h-2 bg-surface-container-highest rounded-full mt-1 overflow-hidden"><div id="bar-charge" class="h-full bg-primary rounded-full" style="width:0%"></div></div></div>
+        <div><div class="flex justify-between text-body-sm"><span>Discharge</span><strong id="prob-discharge">—</strong></div><div class="h-2 bg-surface-container-highest rounded-full mt-1 overflow-hidden"><div id="bar-discharge" class="h-full bg-secondary rounded-full" style="width:0%"></div></div></div>
+        <div><div class="flex justify-between text-body-sm"><span>Hold</span><strong id="prob-hold">—</strong></div><div class="h-2 bg-surface-container-highest rounded-full mt-1 overflow-hidden"><div id="bar-hold" class="h-full bg-tertiary rounded-full" style="width:0%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- 3. Central Interactive Battery Visualization & Market Overview (5:7 ratio) -->
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-stretch">
 <!-- Left Column (5 Cols): Illuminated Battery Physical Chamber -->
@@ -607,4 +639,137 @@
 </div>
 </div>
 </div>
-</div></main></div></body></html>
+</div></main></div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (id) => document.getElementById(id);
+  const fmt = (value, digits = 2) => Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : "—";
+  let running = false;
+  let timer = null;
+  let started = false;
+
+  async function api(path, options = {}) {
+    const response = await fetch(path, {
+      ...options,
+      headers: { "Content-Type": "application/json", ...(options.headers || {}) }
+    });
+    const payload = await response.json();
+    if (!response.ok || payload.status === "error") throw new Error(payload.message || `Request failed (${response.status})`);
+    return payload;
+  }
+
+  function setStatus(text, active = false) {
+    $("live-status").textContent = text;
+    $("live-status-dot").className = `w-2 h-2 rounded-full ${active ? "bg-tertiary animate-pulse" : "bg-outline"}`;
+  }
+
+  function updateState(state) {
+    if (!state) return;
+    $("kpi-soc").textContent = fmt(state.soc_percentage, 1);
+    $("kpi-price").textContent = fmt(state.price, 3);
+    $("kpi-demand").textContent = fmt(state.demand, 2);
+    const flow = state.last_info ? Number(state.last_info.discharge_energy || 0) - Number(state.last_info.charge_energy || 0) : 0;
+    $("kpi-discharge").textContent = fmt(flow, 2);
+    $("live-step-count").textContent = `Step ${state.episode_steps} / 24`;
+    $("live-hour").textContent = `Hour ${Math.min(state.hour, 23)}`;
+    const vessel = document.querySelector('[style*="height: 68.4%"]');
+    if (vessel) vessel.style.height = `${Math.max(0, Math.min(100, state.soc_percentage))}%`;
+    const vesselText = [...document.querySelectorAll("span")].find(el => el.textContent.trim() === "68.4%");
+    if (vesselText) vesselText.textContent = `${fmt(state.soc_percentage, 1)}%`;
+    if (state.is_finished) {
+      stopAuto();
+      setStatus("EPISODE COMPLETE", false);
+      $("live-message").textContent = `24-hour episode complete · Total reward ${fmt(state.episode_reward)} · Energy cost ${fmt(state.total_energy_cost)}`;
+    }
+  }
+
+  function updateDecision(data) {
+    $("live-action").textContent = data.action_name || "—";
+    $("live-step-reward").textContent = fmt(data.reward);
+    const probs = data.action_probabilities;
+    if (probs) {
+      for (const [key, value] of Object.entries(probs)) {
+        const pct = Math.max(0, Math.min(100, Number(value) * 100));
+        $(`prob-${key}`).textContent = `${pct.toFixed(2)}%`;
+        $(`bar-${key}`).style.width = `${pct}%`;
+      }
+    }
+    updateState(data.state);
+    $("live-message").textContent = `Quantum Policy selected ${data.action_name} using the trained best-validation checkpoint.`;
+  }
+
+  async function startSimulation(reset = false) {
+    stopAuto();
+    const result = reset || !started
+      ? await api("/api/simulation/start", { method: "POST", body: JSON.stringify({ capacity: 100, max_power: 25, initial_soc: 0.5, seed: 42 }) })
+      : await api("/api/simulation/reset", { method: "POST", body: JSON.stringify({ seed: 42 }) });
+    started = true;
+    updateState(result.state);
+    $("live-action").textContent = "—";
+    $("live-step-reward").textContent = "—";
+    for (const key of ["charge", "discharge", "hold"]) {
+      $(`prob-${key}`).textContent = "—";
+      $(`bar-${key}`).style.width = "0%";
+    }
+    setStatus("SIMULATION READY", false);
+    $("live-message").textContent = "Episode initialised. Run the agent or advance one step.";
+  }
+
+  async function stepAgent() {
+    if (!started) await startSimulation(true);
+    const data = await api("/api/simulation/auto-step", { method: "POST", body: "{}" });
+    updateDecision(data);
+    if (!data.terminated) setStatus(running ? "AGENT RUNNING" : "STEP EXECUTED", running);
+  }
+
+  function stopAuto() {
+    running = false;
+    if (timer) clearInterval(timer);
+    timer = null;
+    if ($("live-pause")) $("live-pause").disabled = true;
+  }
+
+  async function runAgent() {
+    if (!started) await startSimulation(true);
+    if (running) return;
+    running = true;
+    $("live-pause").disabled = false;
+    setStatus("AGENT RUNNING", true);
+    try {
+      await stepAgent();
+      if (running && !timer) timer = setInterval(async () => {
+        if (!running) return;
+        try { await stepAgent(); }
+        catch (error) { stopAuto(); setStatus("SIMULATION ERROR"); $("live-message").textContent = error.message; }
+      }, 1100);
+    } catch (error) {
+      stopAuto(); setStatus("SIMULATION ERROR"); $("live-message").textContent = error.message;
+    }
+  }
+
+  $("live-start").addEventListener("click", runAgent);
+  $("live-step").addEventListener("click", async () => {
+    stopAuto();
+    try { if (!started) await startSimulation(true); await stepAgent(); }
+    catch (error) { setStatus("SIMULATION ERROR"); $("live-message").textContent = error.message; }
+  });
+  $("live-pause").addEventListener("click", () => { stopAuto(); setStatus("PAUSED", false); $("live-message").textContent = "Automatic stepping paused."; });
+  $("live-reset").addEventListener("click", async () => {
+    try { await startSimulation(!started); }
+    catch (error) { setStatus("SIMULATION ERROR"); $("live-message").textContent = error.message; }
+  });
+
+  // Existing experiment-level KPIs remain sourced from the experiment summary API.
+  api("/api/dashboard/summary").then(data => {
+    $("kpi-reward").textContent = fmt(data.training?.best_validation_reward);
+    $("kpi-stability").textContent = fmt(Number(data.quantum_policy?.terminal_soc_success) * 100, 2);
+  }).catch(error => console.error("Could not load experiment summary:", error));
+
+  startSimulation(true).catch(error => {
+    setStatus("API OFFLINE", false);
+    $("live-message").textContent = `Could not initialise simulation: ${error.message}`;
+  });
+});
+</script>
+
+</body></html>
