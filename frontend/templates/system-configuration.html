@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary-fixed":"#001f26","on-tertiary-fixed":"#002113","surface":"#0f131d","inverse-surface":"#dfe2f1","surface-container-high":"#262a35","outline-variant":"#3d494c","error-container":"#93000a","on-primary-container":"#00424f","surface-container-highest":"#313540","on-surface":"#dfe2f1","surface-container-lowest":"#0a0e18","on-tertiary-container":"#00452e","tertiary-container":"#1bbd85","on-primary-fixed-variant":"#004e5c","on-primary":"#003640","on-error-container":"#ffdad6","inverse-on-surface":"#2c303b","secondary-fixed":"#e9ddff","tertiary":"#4edea3","inverse-primary":"#00687a","surface-bright":"#353944","error":"#ffb4ab","on-background":"#dfe2f1","secondary-container":"#571bc1","secondary-fixed-dim":"#d0bcff","background":"#0f131d","outline":"#869397","on-secondary-fixed":"#23005c","tertiary-fixed-dim":"#4edea3","surface-tint":"#4cd7f6","primary-container":"#06b6d4","surface-variant":"#313540","surface-dim":"#0f131d","on-error":"#690005","primary-fixed":"#acedff","surface-container-low":"#171b26","on-tertiary-fixed-variant":"#005236","tertiary-fixed":"#6ffbbe","primary":"#4cd7f6","on-secondary-fixed-variant":"#5516be","on-secondary":"#3c0091","surface-container":"#1c1f2a","on-tertiary":"#003824","primary-fixed-dim":"#4cd7f6","secondary":"#d0bcff","on-secondary-container":"#c4abff","on-surface-variant":"#bcc9cd"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"margin-tablet":"1.5rem","space-xs":"0.25rem","gutter-desktop":"1.5rem","space-sm":"0.5rem","space-xl":"2rem","margin-desktop":"2rem",margin:"1rem","space-md":"0.75rem","gutter-mobile":"0.75rem",gutter:"1rem","margin-mobile":"1rem","space-lg":"1.25rem"},fontFamily:{"headline-sm":["Geist"],"body-sm":["Inter"],"headline-md":["Geist"],"label-sm":["Geist"],"body-md":["Inter"],"body-lg":["Inter"],"label-md":["Geist"],"headline-xl-mobile":["Geist"],"headline-lg":["Geist"],"headline-lg-mobile":["Geist"],"label-lg":["Geist"],"code-md":["Geist"],"headline-xl":["Geist"]},fontSize:{"headline-sm":["16px",{lineHeight:"22px",fontWeight:"500"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-md":["20px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"500"}],"label-sm":["10px",{lineHeight:"14px",letterSpacing:"0.06em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"500"}],"headline-xl-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-lg":["28px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"600"}],"headline-lg-mobile":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-lg":["14px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"500"}],"code-md":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-xl":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"600"}]}}}};</script></head><body class="bg-background text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary/20 selection:text-primary"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.5)]"><div class="flex flex-col"><div class="p-space-lg flex items-start gap-space-md bg-surface-container-low"><img alt="Quantum Battery RL Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAkuyACT9ub3EOk4BnQmW6_xKlC1Cq522bDMpLtkuUKFaar084fEO4zkbnhcUVGdcHkuFu9d6nELFw2xo3soOXq-kNvJjK-JnUdyBclSd3E2ltOxpeC8CJPO8_0mAwZAsdXzGG9b-ibTyKYxUZ3pU1-UfwQ3bF1FbNGeFNqGZvWuGHlqXxTbjg-5YKOJd5xcAfnFUjOfpbRUX8Eu8wqFkRZPZtyx7IUR0zdJoggkMXn"/><div class="flex flex-col min-w-0"><div class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate">Quantum Battery RL</div><div class="font-label-sm text-label-sm uppercase tracking-wider text-outline truncate">Intelligent Energy Management</div></div></div><div class="px-space-lg py-space-sm bg-surface-container-low"><div class="flex items-center justify-between px-space-md py-space-xs rounded bg-surface-container-high/60"><div class="flex items-center gap-space-xs"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span></span><span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-medium">Running</span></div><span class="font-code-md text-body-sm text-outline">50Hz Sim Clock</span></div></div><nav class="flex flex-col gap-space-xs p-space-md mt-space-xs" data-active-classes="bg-surface-container text-primary font-medium shadow-[inset_3px_0_0_0_#4cd7f6]"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="overview" href="/"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-label-lg text-label-lg">Overview</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="live-battery-monitor" href="/live-battery-monitor"><span class="material-symbols-outlined text-[20px]">battery_charging_full</span><span class="font-label-lg text-label-lg">Live Battery Monitor</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="agent-performance" href="/agent-performance"><span class="material-symbols-outlined text-[20px]">analytics</span><span class="font-label-lg text-label-lg">Agent Performance</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="quantum-rl-analytics" href="/quantum-rl-analytics"><span class="material-symbols-outlined text-[20px]">science</span><span class="font-label-lg text-label-lg">Quantum RL Analytics</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="robustness-analysis" href="/robustness-analysis"><span class="material-symbols-outlined text-[20px]">security</span><span class="font-label-lg text-label-lg">Robustness Analysis</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="experiment-results" href="/experiment-results"><span class="material-symbols-outlined text-[20px]">table_chart</span><span class="font-label-lg text-label-lg">Experiment Results</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-sm rounded transition-all bg-surface-container text-primary font-medium shadow-[inset_3px_0_0_0_#4cd7f6]" data-path="system-configuration" href="/system-configuration"><span class="material-symbols-outlined text-[20px]">tune</span><span class="font-label-lg text-label-lg">System Configuration</span></a></nav></div><div class="p-space-lg bg-surface-container-low flex flex-col gap-space-sm"><div class="flex items-center justify-between"><div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface font-medium truncate">Energy AI Lab • Dr. A. Vance</span><span class="font-code-md text-body-sm text-outline truncate">Run #QRL-2025-04B</span></div></div><div class="flex items-center justify-between pt-space-xs"><a class="font-label-sm text-label-sm uppercase tracking-wider text-outline hover:text-primary transition-colors flex items-center gap-space-xs" href="#"><span class="material-symbols-outlined text-[14px]">download</span>Export</a><a class="font-label-sm text-label-sm uppercase tracking-wider text-outline hover:text-primary transition-colors flex items-center gap-space-xs" href="#"><span class="material-symbols-outlined text-[14px]">menu_book</span>Docs</a><a class="font-label-sm text-label-sm uppercase tracking-wider text-outline hover:text-primary transition-colors flex items-center gap-space-xs" href="#"><span class="material-symbols-outlined text-[14px]">terminal</span>Logs</a></div></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl z-40 px-gutter-desktop flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.2)]"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm font-label-md text-label-md text-outline"><span class="hover:text-on-surface transition-colors cursor-pointer">Quantum Platform</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="text-primary font-medium uppercase tracking-wider text-label-sm">Telemetry Node</span></div><div class="hidden xl:flex items-center gap-space-sm px-space-md py-space-xs rounded bg-surface-container font-code-md text-body-sm text-on-surface-variant"><span class="text-tertiary font-medium">Status: RUNNING</span><span class="text-outline-variant">|</span><span>Step 18/24</span><span class="text-outline-variant">|</span><span>Seed: 4209</span></div></div><div class="flex items-center gap-space-md"><div class="hidden lg:flex items-center rounded bg-surface-container-low p-0.5"><div class="flex items-center gap-space-xs px-space-md py-1 rounded bg-secondary-container/40 text-secondary font-label-sm text-label-sm tracking-wide"><span class="material-symbols-outlined text-[14px] text-secondary">auto_awesome</span><span>Quantum Policy</span></div><button class="px-space-sm py-1 font-label-sm text-label-sm text-outline hover:text-on-surface transition-colors">Classical</button><button class="px-space-sm py-1 font-label-sm text-label-sm text-outline hover:text-on-surface transition-colors">Q-Learn</button></div><div class="hidden 2xl:flex items-center gap-space-xs px-space-md py-1 rounded bg-surface-container font-code-md text-body-sm text-outline"><span class="material-symbols-outlined text-[16px]">schedule</span><span>2025-03-31 18:00 UTC</span></div><div class="flex items-center gap-space-xs"><button class="p-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Pause Simulation"><span class="material-symbols-outlined text-[18px]">pause</span></button><button class="p-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Step Simulation"><span class="material-symbols-outlined text-[18px]">skip_next</span></button><button class="p-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Reset Simulation"><span class="material-symbols-outlined text-[18px]">restart_alt</span></button><button class="flex items-center gap-space-xs px-space-md py-1.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm tracking-wider uppercase hover:bg-primary transition-colors" title="Export Telemetry"><span class="material-symbols-outlined text-[16px]">ios_share</span><span class="hidden sm:inline">Telemetry</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 w-full flex-1 bg-surface px-gutter-desktop py-space-xl"><div class="flex flex-col w-full gap-space-lg">
+<!-- Visual Distinction Notice Banner -->
+<div class="relative overflow-hidden rounded bg-surface-container-low px-space-lg py-space-md shadow-sm">
+<div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-primary/5 blur-2xl pointer-events-none"></div>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md relative z-10">
+<div class="flex items-start gap-space-md">
+<div class="w-9 h-9 rounded bg-surface-container-high flex items-center justify-center shrink-0 text-primary shadow-inner">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-label-sm text-label-sm uppercase tracking-wider px-space-xs py-0.5 rounded bg-surface-container-high text-primary font-semibold">Active Session Locked</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold tracking-tight">SIMULATION ENVIRONMENT CONFIGURATION • READ-ONLY SPECIFICATION</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline mt-0.5 leading-relaxed">
+            Reflects compiled backend <code class="font-code-md text-body-sm text-on-surface bg-surface-container px-1 py-0.5 rounded">QuantumBatteryEnv-v2</code> Gym dynamics. Hyperparameter edits require triggering an episode pipeline tear-down & session restart.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0 self-start lg:self-center">
+<div class="flex items-center gap-space-xs px-space-md py-1.5 rounded bg-surface-container text-on-surface-variant font-code-md text-body-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span>SEED #4209</span>
+</div>
+<button class="flex items-center gap-space-xs px-space-md py-1.5 rounded bg-primary text-on-primary font-label-sm text-label-sm tracking-wider uppercase font-semibold hover:bg-primary-fixed transition-all shadow-sm" id="exportJsonBtn">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export Config JSON</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Top Hero Visual Grid: Hardware Metrology & Runtime Status -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg">
+<!-- Physical Battery Cell Profile Card (Col 7) -->
+<div class="xl:col-span-7 rounded bg-surface-container-low p-space-lg flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-secondary-container/10 blur-3xl pointer-events-none"></div>
+<div class="flex items-start justify-between pb-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm uppercase tracking-widest">
+<span class="material-symbols-outlined text-[16px] text-primary">electric_bolt</span>
+            Hardware Module 01
+          </div>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-0.5">Battery Physical Specifications</h2>
+<span class="font-code-md text-body-sm text-outline">Industrial Utility ESS Model • LiFePO4 Array</span>
+</div>
+<div class="px-space-md py-1 rounded bg-surface-container text-primary font-code-md text-body-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>η_RTE: 89.87%</span>
+</div>
+</div>
+<!-- Spec Metrics Row -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md my-space-md">
+<div class="rounded bg-surface-container p-space-md">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Nominal Cap.</span>
+<span class="font-headline-md text-headline-md text-on-surface font-semibold tracking-tight mt-1 block">10.00 <span class="font-label-sm text-label-sm text-outline font-normal">MWh</span></span>
+<span class="font-code-md text-body-sm text-tertiary flex items-center gap-0.5 mt-1">
+<span class="material-symbols-outlined text-[12px]">check_circle</span> 100% Calibrated
+          </span>
+</div>
+<div class="rounded bg-surface-container p-space-md">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Max Charge (P+)</span>
+<span class="font-headline-md text-headline-md text-primary font-semibold tracking-tight mt-1 block">+2.50 <span class="font-label-sm text-label-sm text-outline font-normal">MW</span></span>
+<span class="font-code-md text-body-sm text-outline-variant mt-1 block">0.25 C-Rate Max</span>
+</div>
+<div class="rounded bg-surface-container p-space-md">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Max Discharge (P-)</span>
+<span class="font-headline-md text-headline-md text-secondary font-semibold tracking-tight mt-1 block">-2.50 <span class="font-label-sm text-label-sm text-outline font-normal">MW</span></span>
+<span class="font-code-md text-body-sm text-outline-variant mt-1 block">Symmetric Load</span>
+</div>
+<div class="rounded bg-surface-container p-space-md">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Init SOC Prior</span>
+<span class="font-headline-md text-headline-md text-on-surface font-semibold tracking-tight mt-1 block">U(0.4, 0.7)</span>
+<span class="font-code-md text-body-sm text-outline mt-1 block">Default: 0.50 SOC</span>
+</div>
+</div>
+<!-- Efficiency & Chemistry Micro Bar breakdown -->
+<div class="rounded bg-surface-container-high/60 p-space-md flex flex-col gap-space-sm mt-space-xs">
+<div class="flex items-center justify-between text-body-sm font-code-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary"></span>
+<span class="text-on-surface">Charging Efficiency (η_c): <strong class="text-primary font-medium">94.5%</strong></span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span>
+<span class="text-on-surface">Discharging Efficiency (η_d): <strong class="text-secondary font-medium">95.1%</strong></span>
+</div>
+<span class="text-outline">Round-Trip: 89.87%</span>
+</div>
+<!-- Synthetic Dual Bar -->
+<div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 49.8%;"></div>
+<div class="h-full bg-secondary" style="width: 50.2%;"></div>
+</div>
+<div class="flex items-center justify-between pt-space-xs text-body-sm font-body-sm text-outline">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-tertiary">science</span>
+<span>Cell Matrix: <span class="text-on-surface font-medium">Lithium Iron Phosphate (LiFePO4)</span></span>
+</div>
+<span class="font-code-md text-body-sm text-on-surface-variant">Coulombic Efficiency: 99.2%</span>
+</div>
+</div>
+</div>
+<!-- Backend API & Daemon Diagnostics Panel (Col 5) -->
+<div class="xl:col-span-5 rounded bg-surface-container-low p-space-lg flex flex-col justify-between shadow-sm relative">
+<div>
+<div class="flex items-start justify-between pb-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm uppercase tracking-widest">
+<span class="material-symbols-outlined text-[16px] text-tertiary">router</span>
+              Runtime Engine
+            </div>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-0.5">Telemetry Endpoints</h2>
+<span class="font-code-md text-body-sm text-outline">IPC & Socket Transport Stream</span>
+</div>
+<span class="px-space-sm py-1 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm uppercase tracking-wider font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            Connected
+          </span>
+</div>
+<!-- Connection cards -->
+<div class="flex flex-col gap-space-sm mt-space-xs">
+<!-- Gateway item -->
+<div class="p-space-md rounded bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[18px]">http</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm uppercase text-outline">Flask REST Control</span>
+<span class="font-code-md text-body-sm text-on-surface truncate">http://localhost:5000/api/v1</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0 pl-space-sm">
+<span class="font-code-md text-body-sm text-tertiary font-semibold">12ms</span>
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+</div>
+</div>
+<!-- Websocket item -->
+<div class="p-space-md rounded bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm uppercase text-outline">Telemetry WebSocket</span>
+<span class="font-code-md text-body-sm text-on-surface truncate">ws://localhost:5000/stream/battery</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0 pl-space-sm">
+<span class="font-code-md text-body-sm text-secondary font-semibold">50 Hz</span>
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping"></span>
+</div>
+</div>
+<!-- Environment Python class spec -->
+<div class="p-space-md rounded bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center shrink-0 text-outline">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm uppercase text-outline">Gymnasium Environment Class</span>
+<span class="font-code-md text-body-sm text-on-surface truncate">gym.make('QuantumBatteryEnv-v2')</span>
+</div>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-code-md text-body-sm">v2.1-rc</span>
+</div>
+</div>
+</div>
+<!-- Quick ping diagnostic check -->
+<div class="flex items-center justify-between pt-space-md mt-space-md bg-surface-container-high/40 px-space-md py-space-sm rounded">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Heartbeat Clock: Synced</span>
+<button class="font-label-sm text-label-sm text-primary hover:text-primary-fixed uppercase tracking-wider flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">refresh</span>
+          Ping Stream
+        </button>
+</div>
+</div>
+</div>
+<!-- Economic & Penalty Cost Hyperparameters Grid -->
+<div class="rounded bg-surface-container-low p-space-lg shadow-sm">
+<div class="flex flex-col md:flex-row md:items-center justify-between pb-space-md gap-space-sm">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm uppercase tracking-widest">
+<span class="material-symbols-outlined text-[16px] text-secondary">payments</span>
+          Cost Function Dynamics
+        </div>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-0.5">Economic & Penalty Hyperparameters</h2>
+<span class="font-code-md text-body-sm text-outline">Multi-objective reward weights & terminal horizon constraints</span>
+</div>
+<div class="flex items-center gap-space-xs px-space-md py-1 rounded bg-surface-container text-on-surface-variant font-code-md text-body-sm">
+<span>Horizon:</span>
+<span class="text-primary font-semibold">T = 24h</span>
+<span class="text-outline-variant">|</span>
+<span>Resolution:</span>
+<span class="text-primary font-semibold">Δt = 1.0h</span>
+</div>
+</div>
+<!-- 5 Bento Metric Pillars -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md mt-space-xs">
+<!-- Item 1: Wear Cost -->
+<div class="rounded bg-surface-container p-space-md flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Cell Wear Cost</span>
+<span class="material-symbols-outlined text-[16px] text-outline">hourglass_empty</span>
+</div>
+<div class="my-space-md">
+<div class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">$0.008</div>
+<span class="font-code-md text-body-sm text-outline">per MWh throughput</span>
+</div>
+<div class="pt-space-xs text-body-sm text-outline font-body-sm">
+          Linear cycle amortization
+        </div>
+</div>
+<!-- Item 2: Target Terminal SOC -->
+<div class="rounded bg-surface-container p-space-md flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Terminal Target SOC</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary">flag</span>
+</div>
+<div class="my-space-md">
+<div class="font-headline-lg text-headline-lg text-tertiary font-semibold tracking-tight">0.70 <span class="text-label-lg font-normal text-outline">SOC</span></div>
+<span class="font-code-md text-body-sm text-outline">70.0% at Step t=24</span>
+</div>
+<div class="pt-space-xs text-body-sm text-outline font-body-sm">
+          Mandatory shift handover
+        </div>
+</div>
+<!-- Item 3: Penalty Rate lambda -->
+<div class="rounded bg-surface-container p-space-md flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Constraint Penalty (λ_term)</span>
+<span class="material-symbols-outlined text-[16px] text-error">gavel</span>
+</div>
+<div class="my-space-md">
+<div class="font-headline-lg text-headline-lg text-error font-semibold tracking-tight">50.0</div>
+<span class="font-code-md text-body-sm text-outline">pts / (ΔSOC)² penalty</span>
+</div>
+<div class="pt-space-xs text-body-sm text-outline font-body-sm">
+          Quadratic barrier loss
+        </div>
+</div>
+<!-- Item 4: Price Noise Sigma -->
+<div class="rounded bg-surface-container p-space-md flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Price Volatility (σ_p)</span>
+<span class="material-symbols-outlined text-[16px] text-primary">show_chart</span>
+</div>
+<div class="my-space-md">
+<div class="font-headline-lg text-headline-lg text-primary font-semibold tracking-tight">$0.035</div>
+<span class="font-code-md text-body-sm text-outline">per kWh (OU stochastic)</span>
+</div>
+<div class="pt-space-xs text-body-sm text-outline font-body-sm">
+          Ornstein–Uhlenbeck noise
+        </div>
+</div>
+<!-- Item 5: Demand Noise Sigma -->
+<div class="rounded bg-surface-container p-space-md flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Grid Demand Noise (σ_d)</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">waves</span>
+</div>
+<div class="my-space-md">
+<div class="font-headline-lg text-headline-lg text-secondary font-semibold tracking-tight">0.40 <span class="text-label-lg font-normal text-outline">MW</span></div>
+<span class="font-code-md text-body-sm text-outline">Zero-mean Gaussian noise</span>
+</div>
+<div class="pt-space-xs text-body-sm text-outline font-body-sm">
+          Microgrid variance load
+        </div>
+</div>
+</div>
+</div>
+<!-- Action & Observation Space Double Column Split -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Action Space Formal Spec (Col 6) -->
+<div class="lg:col-span-6 rounded bg-surface-container-low p-space-lg flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-start justify-between pb-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm uppercase tracking-widest">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+              Policy Actuator
+            </div>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-0.5">Action Space Formal Specification</h2>
+<span class="font-code-md text-body-sm text-outline">Discrete Action Space • Cardinality |A| = 3</span>
+</div>
+<div class="px-space-md py-1 rounded bg-surface-container font-code-md text-body-sm text-on-surface">
+<code>gym.spaces.Discrete(3)</code>
+</div>
+</div>
+<!-- Action Cards Grid -->
+<div class="flex flex-col gap-space-sm mt-space-xs">
+<!-- Action 0: CHARGE -->
+<div class="rounded bg-surface-container p-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded bg-primary/10 text-primary flex items-center justify-center font-code-md text-headline-sm font-bold shrink-0">
+                0
+              </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg font-semibold text-primary uppercase">CHARGE</span>
+<span class="px-space-xs py-0.5 rounded bg-primary/20 text-primary font-code-md text-label-sm">+2.50 MW</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline mt-0.5">
+                  Power intake into storage cell; dynamically clamped by (1.0 - SOC) capacity and η_c (94.5%).
+                </span>
+</div>
+</div>
+<div class="text-right shrink-0 hidden sm:block">
+<span class="font-code-md text-body-sm text-on-surface block">+2.5 MW</span>
+<span class="font-label-sm text-label-sm text-outline uppercase">Active Charge</span>
+</div>
+</div>
+<!-- Action 1: DISCHARGE -->
+<div class="rounded bg-surface-container p-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded bg-secondary/10 text-secondary flex items-center justify-center font-code-md text-headline-sm font-bold shrink-0">
+                1
+              </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg font-semibold text-secondary uppercase">DISCHARGE</span>
+<span class="px-space-xs py-0.5 rounded bg-secondary/20 text-secondary font-code-md text-label-sm">-2.50 MW</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline mt-0.5">
+                  Energy injection into microgrid; clamped by SOC lower bound 0.0 and cell discharge efficiency η_d.
+                </span>
+</div>
+</div>
+<div class="text-right shrink-0 hidden sm:block">
+<span class="font-code-md text-body-sm text-on-surface block">-2.5 MW</span>
+<span class="font-label-sm text-label-sm text-outline uppercase">Grid Export</span>
+</div>
+</div>
+<!-- Action 2: HOLD -->
+<div class="rounded bg-surface-container p-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded bg-surface-container-high text-outline flex items-center justify-center font-code-md text-headline-sm font-bold shrink-0">
+                2
+              </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface uppercase">HOLD / IDLE</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-outline font-code-md text-label-sm">0.00 MW</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline mt-0.5">
+                  Standby state with zero gross transfer; subject to static parasitic leakage of 0.001% / hr.
+                </span>
+</div>
+</div>
+<div class="text-right shrink-0 hidden sm:block">
+<span class="font-code-md text-body-sm text-on-surface block">0.0 MW</span>
+<span class="font-label-sm text-label-sm text-outline uppercase">Parasitic Standby</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Dynamics Visual Mapping Table -->
+<div class="mt-space-md p-space-md rounded bg-surface-container-high/50">
+<div class="flex items-center justify-between text-body-sm font-code-md text-outline pb-1">
+<span>Boundary Guard</span>
+<span>SOC Constraint Formula</span>
+<span>Effective Power (P_eff)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-code-md text-on-surface pt-1">
+<span class="text-primary font-medium">Upper Bound</span>
+<span>SOC_{t+1} ≤ 1.0</span>
+<span class="text-primary">min(P_act, (1.0 - SOC_t) · C_nom / η_c)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-code-md text-on-surface pt-1">
+<span class="text-secondary font-medium">Lower Bound</span>
+<span>SOC_{t+1} ≥ 0.0</span>
+<span class="text-secondary">max(P_act, -SOC_t · C_nom · η_d)</span>
+</div>
+</div>
+</div>
+<!-- Observation Space Formal Spec (Col 6) -->
+<div class="lg:col-span-6 rounded bg-surface-container-low p-space-lg flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-start justify-between pb-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm uppercase tracking-widest">
+<span class="material-symbols-outlined text-[16px] text-tertiary">visibility</span>
+              State Vector
+            </div>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-0.5">Observation Space Formal Specification</h2>
+<span class="font-code-md text-body-sm text-outline">4 Continuous Normalized Dimensions • S ⊂ ℝ⁴</span>
+</div>
+<div class="px-space-md py-1 rounded bg-surface-container font-code-md text-body-sm text-on-surface">
+<code>Box(0.0, 1.0, shape=(4,))</code>
+</div>
+</div>
+<!-- 4 Continuous Dims list -->
+<div class="flex flex-col gap-space-sm mt-space-xs">
+<!-- Dim s_0 -->
+<div class="rounded bg-surface-container p-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-8 h-8 rounded bg-surface-container-high text-primary font-code-md text-body-md font-bold flex items-center justify-center shrink-0">
+                s₀
+              </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Battery State of Charge (SOC)</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Physical charge status relative to nominal rating</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0 sm:self-auto self-end font-code-md text-body-sm">
+<div class="text-right">
+<span class="text-on-surface block">[0.00, 1.00]</span>
+<span class="text-label-sm text-outline uppercase font-semibold">Natural Scale</span>
+</div>
+<span class="px-space-sm py-1 rounded bg-surface-container-high text-primary font-medium text-body-sm">Float32</span>
+</div>
+</div>
+<!-- Dim s_1 -->
+<div class="rounded bg-surface-container p-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-8 h-8 rounded bg-surface-container-high text-secondary font-code-md text-body-md font-bold flex items-center justify-center shrink-0">
+                s₁
+              </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Current Electricity Spot Price</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Affine mapped from [$0.04/kWh, $0.60/kWh]</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0 sm:self-auto self-end font-code-md text-body-sm">
+<div class="text-right">
+<span class="text-on-surface block">[0.00, 1.00]</span>
+<span class="text-label-sm text-outline uppercase font-semibold">(P - 0.04)/0.56</span>
+</div>
+<span class="px-space-sm py-1 rounded bg-surface-container-high text-secondary font-medium text-body-sm">Float32</span>
+</div>
+</div>
+<!-- Dim s_2 -->
+<div class="rounded bg-surface-container p-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-8 h-8 rounded bg-surface-container-high text-tertiary font-code-md text-body-md font-bold flex items-center justify-center shrink-0">
+                s₂
+              </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Grid Energy Demand</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Regional feeder net load from [1.0 MW, 8.0 MW]</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0 sm:self-auto self-end font-code-md text-body-sm">
+<div class="text-right">
+<span class="text-on-surface block">[0.00, 1.00]</span>
+<span class="text-label-sm text-outline uppercase font-semibold">(D - 1.0)/7.0</span>
+</div>
+<span class="px-space-sm py-1 rounded bg-surface-container-high text-tertiary font-medium text-body-sm">Float32</span>
+</div>
+</div>
+<!-- Dim s_3 -->
+<div class="rounded bg-surface-container p-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-8 h-8 rounded bg-surface-container-high text-primary font-code-md text-body-md font-bold flex items-center justify-center shrink-0">
+                s₃
+              </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Hour of Day (Cyclic Encoding)</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Linear step ratio t / 24.0 (0h - 24h horizon)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0 sm:self-auto self-end font-code-md text-body-sm">
+<div class="text-right">
+<span class="text-on-surface block">[0.00, 1.00]</span>
+<span class="text-label-sm text-outline uppercase font-semibold">t_hour / 24.0</span>
+</div>
+<span class="px-space-sm py-1 rounded bg-surface-container-high text-primary font-medium text-body-sm">Float32</span>
+</div>
+</div>
+</div>
+</div>
+<!-- State Space Geometry Indicator -->
+<div class="mt-space-md p-space-md rounded bg-surface-container-high/50 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_box</span>
+<span class="font-body-sm text-body-sm text-on-surface">Valid Hilbert Space Mapping: <strong class="text-tertiary font-medium">L2 Bound ≤ 2.0</strong></span>
+</div>
+<span class="font-code-md text-body-sm text-outline">Qubit Encoding: 4 Variational Wires</span>
+</div>
+</div>
+</div>
+<!-- Raw Config JSON Modal / Flyout Drawer Trigger Feedback -->
+<div class="hidden rounded bg-surface-container-low p-space-lg shadow-xl relative transition-all" id="jsonViewerPanel">
+<div class="flex items-center justify-between pb-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">data_object</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">quantum_battery_env_config.json</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="flex items-center gap-space-xs px-space-md py-1 rounded bg-surface-container text-on-surface hover:text-primary font-label-sm text-label-sm uppercase tracking-wider font-semibold transition-colors" id="copyJsonBtn">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+<span id="copyBtnText">Copy</span>
+</button>
+<button class="p-1 rounded bg-surface-container text-outline hover:text-on-surface transition-colors" id="closeJsonBtn">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<pre class="font-code-md text-body-sm text-on-surface-variant bg-surface-container-lowest p-space-md rounded overflow-x-auto max-h-72 select-all leading-relaxed"><code>{
+  "environment": {
+    "class_name": "QuantumBatteryEnv-v2",
+    "version": "2.1.0",
+    "seed": 4209,
+    "time_horizon_hours": 24,
+    "time_step_hours": 1.0
+  },
+  "battery_specifications": {
+    "chemistry": "LiFePO4",
+    "nominal_capacity_mwh": 10.0,
+    "max_charge_power_mw": 2.50,
+    "max_discharge_power_mw": 2.50,
+    "initial_soc_distribution": {
+      "type": "uniform",
+      "min": 0.40,
+      "max": 0.70,
+      "default_fixed": 0.50
+    },
+    "efficiency": {
+      "one_way_charge_eta_c": 0.945,
+      "one_way_discharge_eta_d": 0.951,
+      "round_trip_rte": 0.8987
+    }
+  },
+  "economic_and_penalties": {
+    "cell_wear_cost_per_mwh": 0.008,
+    "terminal_target_soc": 0.70,
+    "terminal_penalty_lambda": 50.0,
+    "stochastic_noise": {
+      "price_std_per_kwh": 0.035,
+      "demand_std_mw": 0.40
+    }
+  },
+  "action_space": {
+    "type": "Discrete",
+    "n": 3,
+    "actions": {
+      "0": {"label": "CHARGE", "power_mw": 2.50},
+      "1": {"label": "DISCHARGE", "power_mw": -2.50},
+      "2": {"label": "HOLD", "power_mw": 0.00}
+    }
+  },
+  "observation_space": {
+    "type": "Box",
+    "shape": [4],
+    "dtype": "float32",
+    "dimensions": [
+      {"dim": "s_0", "name": "Battery SOC", "range": [0.0, 1.0]},
+      {"dim": "s_1", "name": "Electricity Price", "range": [0.0, 1.0], "unnormalized_bounds": [0.04, 0.60]},
+      {"dim": "s_2", "name": "Grid Demand", "range": [0.0, 1.0], "unnormalized_bounds": [1.0, 8.0]},
+      {"dim": "s_3", "name": "Hour of Day", "range": [0.0, 1.0], "formula": "t / 24.0"}
+    ]
+  },
+  "endpoints": {
+    "rest_gateway": "http://localhost:5000/api/v1",
+    "websocket_stream": "ws://localhost:5000/stream/battery",
+    "telemetry_hz": 50
+  }
+}</code></pre>
+</div>
+</div>
+<script>
+  (function initSystemConfigInteractions() {
+    const exportBtn = document.getElementById('exportJsonBtn');
+    const jsonPanel = document.getElementById('jsonViewerPanel');
+    const closeBtn = document.getElementById('closeJsonBtn');
+    const copyBtn = document.getElementById('copyJsonBtn');
+    const copyBtnText = document.getElementById('copyBtnText');
+
+    if (exportBtn && jsonPanel) {
+      exportBtn.addEventListener('click', () => {
+        const isHidden = jsonPanel.classList.contains('hidden');
+        if (isHidden) {
+          jsonPanel.classList.remove('hidden');
+          jsonPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          jsonPanel.classList.add('hidden');
+        }
+      });
+    }
+
+    if (closeBtn && jsonPanel) {
+      closeBtn.addEventListener('click', () => {
+        jsonPanel.classList.add('hidden');
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const codeElement = jsonPanel.querySelector('code');
+        if (codeElement && navigator.clipboard) {
+          navigator.clipboard.writeText(codeElement.innerText).then(() => {
+            if (copyBtnText) copyBtnText.textContent = 'Copied!';
+            setTimeout(() => {
+              if (copyBtnText) copyBtnText.textContent = 'Copy';
+            }, 2000);
+          }).catch(() => {
+            if (copyBtnText) copyBtnText.textContent = 'Failed';
+          });
+        }
+      });
+    }
+  })();
+</script>
+<section id="live-project-data" class="mt-8 rounded-xl border border-cyan-400/20 bg-[#171b26] p-6 shadow-lg" data-page="system-configuration">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-5"><div><div class="text-xs uppercase tracking-widest text-cyan-300 font-semibold">Connected project data</div><h2 class="text-xl font-semibold text-slate-100 mt-1">Live results from Quantum Battery RL</h2><p class="text-sm text-slate-400 mt-1">Values below are loaded from this project's Flask APIs and result files.</p></div><span id="live-data-status" class="text-xs text-cyan-300">Connecting…</span></div>
+  <div id="live-data-content" class="text-sm text-slate-300">Loading project data…</div>
+</section>
+</main></div><script src="{{ url_for('static', filename='js/telemetry-pages.js') }}"></script></body></html>

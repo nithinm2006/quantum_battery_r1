@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary-fixed":"#001f26","on-tertiary-fixed":"#002113","surface":"#0f131d","inverse-surface":"#dfe2f1","surface-container-high":"#262a35","outline-variant":"#3d494c","error-container":"#93000a","on-primary-container":"#00424f","surface-container-highest":"#313540","on-surface":"#dfe2f1","surface-container-lowest":"#0a0e18","on-tertiary-container":"#00452e","tertiary-container":"#1bbd85","on-primary-fixed-variant":"#004e5c","on-primary":"#003640","on-error-container":"#ffdad6","inverse-on-surface":"#2c303b","secondary-fixed":"#e9ddff","tertiary":"#4edea3","inverse-primary":"#00687a","surface-bright":"#353944","error":"#ffb4ab","on-background":"#dfe2f1","secondary-container":"#571bc1","secondary-fixed-dim":"#d0bcff","background":"#0f131d","outline":"#869397","on-secondary-fixed":"#23005c","tertiary-fixed-dim":"#4edea3","surface-tint":"#4cd7f6","primary-container":"#06b6d4","surface-variant":"#313540","surface-dim":"#0f131d","on-error":"#690005","primary-fixed":"#acedff","surface-container-low":"#171b26","on-tertiary-fixed-variant":"#005236","tertiary-fixed":"#6ffbbe","primary":"#4cd7f6","on-secondary-fixed-variant":"#5516be","on-secondary":"#3c0091","surface-container":"#1c1f2a","on-tertiary":"#003824","primary-fixed-dim":"#4cd7f6","secondary":"#d0bcff","on-secondary-container":"#c4abff","on-surface-variant":"#bcc9cd"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"margin-tablet":"1.5rem","space-xs":"0.25rem","gutter-desktop":"1.5rem","space-sm":"0.5rem","space-xl":"2rem","margin-desktop":"2rem",margin:"1rem","space-md":"0.75rem","gutter-mobile":"0.75rem",gutter:"1rem","margin-mobile":"1rem","space-lg":"1.25rem"},fontFamily:{"headline-sm":["Geist"],"body-sm":["Inter"],"headline-md":["Geist"],"label-sm":["Geist"],"body-md":["Inter"],"body-lg":["Inter"],"label-md":["Geist"],"headline-xl-mobile":["Geist"],"headline-lg":["Geist"],"headline-lg-mobile":["Geist"],"label-lg":["Geist"],"code-md":["Geist"],"headline-xl":["Geist"]},fontSize:{"headline-sm":["16px",{lineHeight:"22px",fontWeight:"500"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-md":["20px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"500"}],"label-sm":["10px",{lineHeight:"14px",letterSpacing:"0.06em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"500"}],"headline-xl-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-lg":["28px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"600"}],"headline-lg-mobile":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-lg":["14px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"500"}],"code-md":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-xl":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"600"}]}}}};</script></head><body class="bg-background text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary/20 selection:text-primary"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.5)]"><div class="flex flex-col"><div class="p-space-lg flex items-start gap-space-md bg-surface-container-low"><img alt="Quantum Battery RL Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAkuyACT9ub3EOk4BnQmW6_xKlC1Cq522bDMpLtkuUKFaar084fEO4zkbnhcUVGdcHkuFu9d6nELFw2xo3soOXq-kNvJjK-JnUdyBclSd3E2ltOxpeC8CJPO8_0mAwZAsdXzGG9b-ibTyKYxUZ3pU1-UfwQ3bF1FbNGeFNqGZvWuGHlqXxTbjg-5YKOJd5xcAfnFUjOfpbRUX8Eu8wqFkRZPZtyx7IUR0zdJoggkMXn"/><div class="flex flex-col min-w-0"><div class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate">Quantum Battery RL</div><div class="font-label-sm text-label-sm uppercase tracking-wider text-outline truncate">Intelligent Energy Management</div></div></div><div class="px-space-lg py-space-sm bg-surface-container-low"><div class="flex items-center justify-between px-space-md py-space-xs rounded bg-surface-container-high/60"><div class="flex items-center gap-space-xs"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span></span><span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-medium">Running</span></div><span class="font-code-md text-body-sm text-outline">50Hz Sim Clock</span></div></div><nav class="flex flex-col gap-space-xs p-space-md mt-space-xs" data-active-classes="bg-surface-container text-primary font-medium shadow-[inset_3px_0_0_0_#4cd7f6]"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="overview" href="/"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-label-lg text-label-lg">Overview</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="live-battery-monitor" href="/live-battery-monitor"><span class="material-symbols-outlined text-[20px]">battery_charging_full</span><span class="font-label-lg text-label-lg">Live Battery Monitor</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="agent-performance" href="/agent-performance"><span class="material-symbols-outlined text-[20px]">analytics</span><span class="font-label-lg text-label-lg">Agent Performance</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="quantum-rl-analytics" href="/quantum-rl-analytics"><span class="material-symbols-outlined text-[20px]">science</span><span class="font-label-lg text-label-lg">Quantum RL Analytics</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-sm rounded transition-all bg-surface-container text-primary font-medium shadow-[inset_3px_0_0_0_#4cd7f6]" data-path="robustness-analysis" href="/robustness-analysis"><span class="material-symbols-outlined text-[20px]">security</span><span class="font-label-lg text-label-lg">Robustness Analysis</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="experiment-results" href="/experiment-results"><span class="material-symbols-outlined text-[20px]">table_chart</span><span class="font-label-lg text-label-lg">Experiment Results</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="system-configuration" href="/system-configuration"><span class="material-symbols-outlined text-[20px]">tune</span><span class="font-label-lg text-label-lg">System Configuration</span></a></nav></div><div class="p-space-lg bg-surface-container-low flex flex-col gap-space-sm"><div class="flex items-center justify-between"><div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface font-medium truncate">Energy AI Lab • Dr. A. Vance</span><span class="font-code-md text-body-sm text-outline truncate">Run #QRL-2025-04B</span></div></div><div class="flex items-center justify-between pt-space-xs"><a class="font-label-sm text-label-sm uppercase tracking-wider text-outline hover:text-primary transition-colors flex items-center gap-space-xs" href="#"><span class="material-symbols-outlined text-[14px]">download</span>Export</a><a class="font-label-sm text-label-sm uppercase tracking-wider text-outline hover:text-primary transition-colors flex items-center gap-space-xs" href="#"><span class="material-symbols-outlined text-[14px]">menu_book</span>Docs</a><a class="font-label-sm text-label-sm uppercase tracking-wider text-outline hover:text-primary transition-colors flex items-center gap-space-xs" href="#"><span class="material-symbols-outlined text-[14px]">terminal</span>Logs</a></div></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl z-40 px-gutter-desktop flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.2)]"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm font-label-md text-label-md text-outline"><span class="hover:text-on-surface transition-colors cursor-pointer">Quantum Platform</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="text-primary font-medium uppercase tracking-wider text-label-sm">Telemetry Node</span></div><div class="hidden xl:flex items-center gap-space-sm px-space-md py-space-xs rounded bg-surface-container font-code-md text-body-sm text-on-surface-variant"><span class="text-tertiary font-medium">Status: RUNNING</span><span class="text-outline-variant">|</span><span>Step 18/24</span><span class="text-outline-variant">|</span><span>Seed: 4209</span></div></div><div class="flex items-center gap-space-md"><div class="hidden lg:flex items-center rounded bg-surface-container-low p-0.5"><div class="flex items-center gap-space-xs px-space-md py-1 rounded bg-secondary-container/40 text-secondary font-label-sm text-label-sm tracking-wide"><span class="material-symbols-outlined text-[14px] text-secondary">auto_awesome</span><span>Quantum Policy</span></div><button class="px-space-sm py-1 font-label-sm text-label-sm text-outline hover:text-on-surface transition-colors">Classical</button><button class="px-space-sm py-1 font-label-sm text-label-sm text-outline hover:text-on-surface transition-colors">Q-Learn</button></div><div class="hidden 2xl:flex items-center gap-space-xs px-space-md py-1 rounded bg-surface-container font-code-md text-body-sm text-outline"><span class="material-symbols-outlined text-[16px]">schedule</span><span>2025-03-31 18:00 UTC</span></div><div class="flex items-center gap-space-xs"><button class="p-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Pause Simulation"><span class="material-symbols-outlined text-[18px]">pause</span></button><button class="p-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Step Simulation"><span class="material-symbols-outlined text-[18px]">skip_next</span></button><button class="p-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Reset Simulation"><span class="material-symbols-outlined text-[18px]">restart_alt</span></button><button class="flex items-center gap-space-xs px-space-md py-1.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm tracking-wider uppercase hover:bg-primary transition-colors" title="Export Telemetry"><span class="material-symbols-outlined text-[16px]">ios_share</span><span class="hidden sm:inline">Telemetry</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 w-full flex-1 bg-surface px-gutter-desktop py-space-xl"><div class="flex flex-col w-full gap-space-xl">
+<!-- Top Banner / Framework Overview (No duplicate headers) -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low p-space-lg shadow-xl">
+<div class="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
+<div class="absolute -left-16 -bottom-16 h-60 w-60 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs max-w-3xl">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded bg-primary/10 text-primary font-label-sm text-label-sm tracking-wider uppercase">
+<span class="h-1.5 w-1.5 rounded-full bg-primary animate-pulse"></span>
+            Framework Rigor Grade: L4 Bench
+          </span>
+<span class="text-outline text-body-sm font-code-md">Seed Batch #4209-EX</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          Environmental Perturbation & Distribution Shift Engine
+        </div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Evaluating policy degradation frontiers across 6 distinct distribution shifts. Standardized validation protocol executes <span class="text-on-surface font-medium">100 stochastic monte-carlo episodes</span> per perturbation regime under locked identical random seeds across baseline agents.
+        </p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md p-space-md rounded-lg bg-surface-container/60 backdrop-blur-md">
+<div class="flex flex-col min-w-[120px]">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Total Trials</span>
+<span class="font-headline-md text-headline-md text-on-surface">2,400</span>
+<span class="font-code-md text-body-sm text-tertiary">100% Validated</span>
+</div>
+<div class="flex flex-col min-w-[120px]">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Agents Monitored</span>
+<span class="font-headline-md text-headline-md text-secondary">4 Policies</span>
+<span class="font-code-md text-body-sm text-outline">Q-VQC, MLP, QL, Rule</span>
+</div>
+<div class="flex flex-col min-w-[120px]">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Degradation Cap</span>
+<span class="font-headline-md text-headline-md text-primary">< 14.8%</span>
+<span class="font-code-md text-body-sm text-tertiary">Quantum Outlier</span>
+</div>
+<div class="flex flex-col min-w-[120px]">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Significance</span>
+<span class="font-headline-md text-headline-md text-tertiary">p < 0.001</span>
+<span class="font-code-md text-body-sm text-tertiary">Paired t & Boot</span>
+</div>
+</div>
+</div>
+<!-- Agent Legend Bar -->
+<div class="mt-space-lg pt-space-md flex flex-wrap items-center justify-between gap-space-md bg-surface-container-lowest/50 px-space-md py-space-xs rounded">
+<div class="flex flex-wrap items-center gap-space-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Active Policy Palette:</span>
+<div class="flex items-center gap-space-xs">
+<span class="h-2.5 w-2.5 rounded-full bg-primary shadow-[0_0_8px_rgba(76,215,246,0.6)]"></span>
+<span class="font-label-md text-label-md text-on-surface">Quantum VQC Policy</span>
+<span class="font-code-md text-body-sm text-outline">(Ansatz Layer 4)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="h-2.5 w-2.5 rounded-full bg-secondary shadow-[0_0_8px_rgba(208,188,255,0.4)]"></span>
+<span class="font-label-md text-label-md text-on-surface">Classical MLP Policy</span>
+<span class="font-code-md text-body-sm text-outline">(PPO 256x256)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="h-2.5 w-2.5 rounded-full bg-tertiary shadow-[0_0_8px_rgba(78,222,163,0.4)]"></span>
+<span class="font-label-md text-label-md text-on-surface">Tabular Q-Learning</span>
+<span class="font-code-md text-body-sm text-outline">(Discretized ε-greedy)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="h-2.5 w-2.5 rounded-full bg-outline"></span>
+<span class="font-label-md text-label-md text-on-surface">Rule-Based Baseline</span>
+<span class="font-code-md text-body-sm text-outline">(Fixed Tariff Arbitrage)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+        Reproducible Hash: <span class="font-code-md text-on-surface-variant">0x7fa289d0e</span>
+</div>
+</div>
+</div>
+<!-- The 6 Scenario Stress Cards -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-medium">Test Vectors</span>
+<span class="font-headline-md text-headline-md text-on-surface">6 Environmental Stress Regimes</span>
+</div>
+<div class="text-outline font-body-sm text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">info</span>
+        Displaying primary statistics for Quantum VQC policy with delta against Classical MLP
+      </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-space-md">
+<!-- Card 1 -->
+<div class="rounded-xl bg-surface-container p-space-lg flex flex-col justify-between shadow-md hover:shadow-xl transition-all relative overflow-hidden group">
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-primary-container"></div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<span class="px-space-sm py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm uppercase tracking-wider">Scenario 01</span>
+<span class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>+4.8% vs MLP
+            </span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Normal Baseline Conditions</div>
+<p class="font-body-sm text-body-sm text-outline line-clamp-2">
+            Standard tariff cycles, nominal synthetic demand profile, predictable day-ahead clearing rates.
+          </p>
+</div>
+<div class="grid grid-cols-2 gap-space-md my-space-md p-space-md rounded bg-surface-container-low/60">
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Mean Reward</div>
+<div class="font-headline-md text-headline-md text-primary font-medium tracking-tight">324.6 <span class="font-code-md text-body-sm text-outline">±12.4</span></div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Mean Energy Cost</div>
+<div class="font-headline-md text-headline-md text-on-surface tracking-tight">$42.18</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Final SOC Level</div>
+<div class="font-headline-md text-headline-md text-on-surface tracking-tight">52.4%</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Success Rate</div>
+<div class="font-headline-md text-headline-md text-tertiary tracking-tight">99.0%</div>
+</div>
+</div>
+<div class="flex items-center justify-between font-code-md text-body-sm text-outline pt-space-xs">
+<span>Worst Loss: -18.2 pts</span>
+<span class="text-tertiary">Decoherence: Stable</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="rounded-xl bg-surface-container p-space-lg flex flex-col justify-between shadow-md hover:shadow-xl transition-all relative overflow-hidden group">
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-secondary to-secondary-container"></div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<span class="px-space-sm py-0.5 rounded bg-surface-container-high text-secondary font-label-sm text-label-sm uppercase tracking-wider">Scenario 02</span>
+<span class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>+12.6% vs MLP
+            </span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Unseen Random Realizations</div>
+<p class="font-body-sm text-body-sm text-outline line-clamp-2">
+            Out-of-sample Gaussian price & load drift testing zero-shot generalization boundaries.
+          </p>
+</div>
+<div class="grid grid-cols-2 gap-space-md my-space-md p-space-md rounded bg-surface-container-low/60">
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Mean Reward</div>
+<div class="font-headline-md text-headline-md text-primary font-medium tracking-tight">298.2 <span class="font-code-md text-body-sm text-outline">±21.8</span></div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Mean Energy Cost</div>
+<div class="font-headline-md text-headline-md text-on-surface tracking-tight">$47.90</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Final SOC Level</div>
+<div class="font-headline-md text-headline-md text-on-surface tracking-tight">49.8%</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Success Rate</div>
+<div class="font-headline-md text-headline-md text-tertiary tracking-tight">96.0%</div>
+</div>
+</div>
+<div class="flex items-center justify-between font-code-md text-body-sm text-outline pt-space-xs">
+<span>Drift Index: σ=1.42</span>
+<span class="text-tertiary">Zero-Shot: Robust</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="rounded-xl bg-surface-container p-space-lg flex flex-col justify-between shadow-md hover:shadow-xl transition-all relative overflow-hidden group">
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-tertiary to-primary"></div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<span class="px-space-sm py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm uppercase tracking-wider">Scenario 03</span>
+<span class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>+26.4% vs MLP
+            </span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">High Tariff Price Volatility</div>
+<p class="font-body-sm text-body-sm text-outline line-clamp-2">
+            3x price spikes, sudden tariff surges reaching $0.85/kWh with heavy penalties for peak import.
+          </p>
+</div>
+<div class="grid grid-cols-2 gap-space-md my-space-md p-space-md rounded bg-surface-container-low/60">
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Mean Reward</div>
+<div class="font-headline-md text-headline-md text-primary font-medium tracking-tight">271.4 <span class="font-code-md text-body-sm text-outline">±32.5</span></div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Mean Energy Cost</div>
+<div class="font-headline-md text-headline-md text-on-surface tracking-tight">$61.20</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Final SOC Level</div>
+<div class="font-headline-md text-headline-md text-on-surface tracking-tight">46.2%</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Success Rate</div>
+<div class="font-headline-md text-headline-md text-tertiary tracking-tight">92.0%</div>
+</div>
+</div>
+<div class="flex items-center justify-between font-code-md text-body-sm text-outline pt-space-xs">
+<span>Spike Max: $0.85/kWh</span>
+<span class="text-primary font-medium">Max Quantum Alpha</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="rounded-xl bg-surface-container p-space-lg flex flex-col justify-between shadow-md hover:shadow-xl transition-all relative overflow-hidden group">
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-secondary-container to-secondary"></div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<span class="px-space-sm py-0.5 rounded bg-surface-container-high text-secondary font-label-sm text-label-sm uppercase tracking-wider">Scenario 04</span>
+<span class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>+18.7% vs MLP
+            </span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">High Demand Volatility</div>
+<p class="font-body-sm text-body-sm text-outline line-clamp-2">
+            Unpredictable industrial load swings of ±50% with short-horizon stochastic surges.
+          </p>
+</div>
+<div class="grid grid-cols-2 gap-space-md my-space-md p-space-md rounded bg-surface-container-low/60">
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Mean Reward</div>
+<div class="font-headline-md text-headline-md text-primary font-medium tracking-tight">258.9 <span class="font-code-md text-body-sm text-outline">±28.1</span></div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Mean Energy Cost</div>
+<div class="font-headline-md text-headline-md text-on-surface tracking-tight">$68.45</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Final SOC Level</div>
+<div class="font-headline-md text-headline-md text-on-surface tracking-tight">41.1%</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Success Rate</div>
+<div class="font-headline-md text-headline-md text-tertiary tracking-tight">89.0%</div>
+</div>
+</div>
+<div class="flex items-center justify-between font-code-md text-body-sm text-outline pt-space-xs">
+<span>Swing Range: ±50%</span>
+<span class="text-tertiary">Zero Unmet Peak</span>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="rounded-xl bg-surface-container p-space-lg flex flex-col justify-between shadow-md hover:shadow-xl transition-all relative overflow-hidden group">
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-error to-primary"></div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<span class="px-space-sm py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm uppercase tracking-wider">Scenario 05</span>
+<span class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>+15.2% vs MLP
+            </span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Low Initial SOC Stress (15%)</div>
+<p class="font-body-sm text-body-sm text-outline line-clamp-2">
+            Starting episode at dangerous 15% reserve limit. Testing starvation resilience and recovery under load.
+          </p>
+</div>
+<div class="grid grid-cols-2 gap-space-md my-space-md p-space-md rounded bg-surface-container-low/60">
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Mean Reward</div>
+<div class="font-headline-md text-headline-md text-primary font-medium tracking-tight">242.0 <span class="font-code-md text-body-sm text-outline">±19.4</span></div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Mean Energy Cost</div>
+<div class="font-headline-md text-headline-md text-on-surface tracking-tight">$54.30</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Final SOC Level</div>
+<div class="font-headline-md text-headline-md text-on-surface tracking-tight">48.2%</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Success Rate</div>
+<div class="font-headline-md text-headline-md text-tertiary tracking-tight">94.0%</div>
+</div>
+</div>
+<div class="flex items-center justify-between font-code-md text-body-sm text-outline pt-space-xs">
+<span>Starting SOC: 15%</span>
+<span class="text-tertiary">Avoided 10% Floor</span>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="rounded-xl bg-surface-container p-space-lg flex flex-col justify-between shadow-md hover:shadow-xl transition-all relative overflow-hidden group">
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-tertiary"></div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<span class="px-space-sm py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm uppercase tracking-wider">Scenario 06</span>
+<span class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>+9.1% vs MLP
+            </span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">High Initial SOC Stress (95%)</div>
+<p class="font-body-sm text-body-sm text-outline line-clamp-2">
+            Starting episode at 95% capacity. Risk of solar curtailment, overcharge penalties, and thermal dissipation.
+          </p>
+</div>
+<div class="grid grid-cols-2 gap-space-md my-space-md p-space-md rounded bg-surface-container-low/60">
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Mean Reward</div>
+<div class="font-headline-md text-headline-md text-primary font-medium tracking-tight">310.8 <span class="font-code-md text-body-sm text-outline">±14.7</span></div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Mean Energy Cost</div>
+<div class="font-headline-md text-headline-md text-on-surface tracking-tight">$36.80</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Final SOC Level</div>
+<div class="font-headline-md text-headline-md text-on-surface tracking-tight">64.5%</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Success Rate</div>
+<div class="font-headline-md text-headline-md text-tertiary tracking-tight">98.0%</div>
+</div>
+</div>
+<div class="flex items-center justify-between font-code-md text-body-sm text-outline pt-space-xs">
+<span>Starting SOC: 95%</span>
+<span class="text-tertiary">Zero Curtailment</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Robustness Visualizations: Bento Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- Chart 1: Grouped Bar Comparison (Reward across all scenarios) - Col 8 -->
+<div class="lg:col-span-8 rounded-xl bg-surface-container p-space-lg shadow-lg flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div>
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Multivariate Cross-Benchmark</div>
+<div class="font-headline-md text-headline-md text-on-surface">Mean Reward by Stress Regime</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-outline">
+<span class="h-2 w-2 rounded-full bg-primary"></span>Quantum
+          </div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-outline">
+<span class="h-2 w-2 rounded-full bg-secondary"></span>MLP
+          </div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-outline">
+<span class="h-2 w-2 rounded-full bg-tertiary"></span>Q-Learn
+          </div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-outline">
+<span class="h-2 w-2 rounded-full bg-outline"></span>Rule
+          </div>
+</div>
+</div>
+<!-- SVG Grouped Bar Visualization -->
+<div class="w-full h-72 relative">
+<svg class="w-full h-full" fill="none" viewbox="0 0 760 260" xmlns="http://www.w3.org/2000/svg">
+<!-- Grid lines -->
+<line class="text-outline-variant/30" stroke="currentColor" stroke-dasharray="3 3" x1="40" x2="740" y1="20" y2="20"></line>
+<line class="text-outline-variant/30" stroke="currentColor" stroke-dasharray="3 3" x1="40" x2="740" y1="75" y2="75"></line>
+<line class="text-outline-variant/30" stroke="currentColor" stroke-dasharray="3 3" x1="40" x2="740" y1="130" y2="130"></line>
+<line class="text-outline-variant/30" stroke="currentColor" stroke-dasharray="3 3" x1="40" x2="740" y1="185" y2="185"></line>
+<line class="text-outline-variant/50" stroke="currentColor" x1="40" x2="740" y1="230" y2="230"></line>
+<!-- Y-Axis Labels -->
+<text class="text-outline font-code-md text-[11px]" fill="currentColor" text-anchor="end" x="32" y="24">350</text>
+<text class="text-outline font-code-md text-[11px]" fill="currentColor" text-anchor="end" x="32" y="79">280</text>
+<text class="text-outline font-code-md text-[11px]" fill="currentColor" text-anchor="end" x="32" y="134">210</text>
+<text class="text-outline font-code-md text-[11px]" fill="currentColor" text-anchor="end" x="32" y="189">140</text>
+<text class="text-outline font-code-md text-[11px]" fill="currentColor" text-anchor="end" x="32" y="234">0</text>
+<!-- Group 1: Scenario 1 (Normal) -->
+<g transform="translate(60, 0)">
+<rect class="fill-primary" height="192" rx="2" width="16" x="0" y="38"></rect>
+<rect class="fill-secondary" height="178" rx="2" width="16" x="19" y="52"></rect>
+<rect class="fill-tertiary" height="145" rx="2" width="16" x="38" y="85"></rect>
+<rect class="fill-outline" height="118" rx="2" width="16" x="57" y="112"></rect>
+<text class="text-on-surface-variant font-label-sm text-[10px]" fill="currentColor" text-anchor="middle" x="36" y="248">S1: Normal</text>
+</g>
+<!-- Group 2: Scenario 2 (Random Drift) -->
+<g transform="translate(175, 0)">
+<rect class="fill-primary" height="172" rx="2" width="16" x="0" y="58"></rect>
+<rect class="fill-secondary" height="150" rx="2" width="16" x="19" y="80"></rect>
+<rect class="fill-tertiary" height="112" rx="2" width="16" x="38" y="118"></rect>
+<rect class="fill-outline" height="85" rx="2" width="16" x="57" y="145"></rect>
+<text class="text-on-surface-variant font-label-sm text-[10px]" fill="currentColor" text-anchor="middle" x="36" y="248">S2: Drift</text>
+</g>
+<!-- Group 3: Scenario 3 (Price Volatility) -->
+<g transform="translate(290, 0)">
+<rect class="fill-primary" height="152" rx="2" width="16" x="0" y="78"></rect>
+<rect class="fill-secondary" height="104" rx="2" width="16" x="19" y="126"></rect>
+<rect class="fill-tertiary" height="82" rx="2" width="16" x="38" y="148"></rect>
+<rect class="fill-outline" height="50" rx="2" width="16" x="57" y="180"></rect>
+<text class="text-primary font-label-sm text-[10px] font-medium" fill="currentColor" text-anchor="middle" x="36" y="248">S3: Price Spike</text>
+</g>
+<!-- Group 4: Scenario 4 (Demand Volatility) -->
+<g transform="translate(405, 0)">
+<rect class="fill-primary" height="143" rx="2" width="16" x="0" y="87"></rect>
+<rect class="fill-secondary" height="102" rx="2" width="16" x="19" y="128"></rect>
+<rect class="fill-tertiary" height="78" rx="2" width="16" x="38" y="152"></rect>
+<rect class="fill-outline" height="54" rx="2" width="16" x="57" y="176"></rect>
+<text class="text-on-surface-variant font-label-sm text-[10px]" fill="currentColor" text-anchor="middle" x="36" y="248">S4: Demand</text>
+</g>
+<!-- Group 5: Scenario 5 (Low SOC 15%) -->
+<g transform="translate(520, 0)">
+<rect class="fill-primary" height="130" rx="2" width="16" x="0" y="100"></rect>
+<rect class="fill-secondary" height="98" rx="2" width="16" x="19" y="132"></rect>
+<rect class="fill-tertiary" height="70" rx="2" width="16" x="38" y="160"></rect>
+<rect class="fill-outline" height="58" rx="2" width="16" x="57" y="172"></rect>
+<text class="text-on-surface-variant font-label-sm text-[10px]" fill="currentColor" text-anchor="middle" x="36" y="248">S5: Low SOC</text>
+</g>
+<!-- Group 6: Scenario 6 (High SOC 95%) -->
+<g transform="translate(635, 0)">
+<rect class="fill-primary" height="182" rx="2" width="16" x="0" y="48"></rect>
+<rect class="fill-secondary" height="162" rx="2" width="16" x="19" y="68"></rect>
+<rect class="fill-tertiary" height="125" rx="2" width="16" x="38" y="105"></rect>
+<rect class="fill-outline" height="102" rx="2" width="16" x="57" y="128"></rect>
+<text class="text-on-surface-variant font-label-sm text-[10px]" fill="currentColor" text-anchor="middle" x="36" y="248">S6: High SOC</text>
+</g>
+</svg>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-outline font-body-sm text-body-sm">
+<span>Higher values indicate greater cumulative episodic profit & constraint maintenance</span>
+<span class="text-primary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">bolt</span> Quantum advantage expands under high volatility (S3, S4)
+        </span>
+</div>
+</div>
+<!-- Heatmap Matrix: Terminal SOC Success Rate (%) across Agents (rows) vs Scenarios (cols) - Col 4 -->
+<div class="lg:col-span-4 rounded-xl bg-surface-container p-space-lg shadow-lg flex flex-col justify-between">
+<div>
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Constraint Stability</div>
+<div class="font-headline-md text-headline-md text-on-surface">Terminal SOC Success (%)</div>
+<p class="font-body-sm text-body-sm text-outline mt-1">Episodes maintaining 20%-80% safe zone through terminal boundary.</p>
+</div>
+<div class="overflow-x-auto my-space-md">
+<table class="w-full text-left font-code-md text-body-sm">
+<thead>
+<tr class="text-outline text-[11px] font-label-sm uppercase">
+<th class="py-2 pr-2">Agent</th>
+<th class="px-1 text-center">S1</th>
+<th class="px-1 text-center">S2</th>
+<th class="px-1 text-center">S3</th>
+<th class="px-1 text-center">S4</th>
+<th class="px-1 text-center">S5</th>
+<th class="px-1 text-center">S6</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-transparent">
+<!-- Row 1: Quantum -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-2.5 pr-2 font-label-sm text-label-sm text-primary flex items-center gap-1 font-medium">
+<span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Quantum
+              </td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-primary/25 text-on-surface font-medium">99</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-primary/25 text-on-surface font-medium">96</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-primary/25 text-on-surface font-medium">92</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-primary/20 text-on-surface font-medium">89</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-primary/25 text-on-surface font-medium">94</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-primary/25 text-on-surface font-medium">98</span></td>
+</tr>
+<!-- Row 2: Classical MLP -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-2.5 pr-2 font-label-sm text-label-sm text-secondary flex items-center gap-1">
+<span class="h-1.5 w-1.5 rounded-full bg-secondary"></span>Classical
+              </td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-secondary/20 text-on-surface font-medium">97</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-secondary/15 text-on-surface">88</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-secondary/10 text-on-surface">74</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-secondary/10 text-on-surface">71</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-secondary/15 text-on-surface">82</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-secondary/20 text-on-surface">91</span></td>
+</tr>
+<!-- Row 3: Tabular Q-Learn -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-2.5 pr-2 font-label-sm text-label-sm text-tertiary flex items-center gap-1">
+<span class="h-1.5 w-1.5 rounded-full bg-tertiary"></span>Q-Learn
+              </td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-tertiary/15 text-on-surface">89</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-tertiary/10 text-on-surface">76</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-outline">62</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-outline">58</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-outline">68</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-tertiary/10 text-on-surface">84</span></td>
+</tr>
+<!-- Row 4: Rule Baseline -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-2.5 pr-2 font-label-sm text-label-sm text-outline flex items-center gap-1">
+<span class="h-1.5 w-1.5 rounded-full bg-outline"></span>Rule-Base
+              </td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-outline">82</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-outline">65</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-error-container/40 text-error">44</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-error-container/40 text-error">48</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-error-container/40 text-error">52</span></td>
+<td class="p-1 text-center"><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-outline">75</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded bg-surface-container-low text-body-sm font-code-md">
+<span class="text-outline">Min Safe Level:</span>
+<span class="text-tertiary font-medium">Quantum = 89% (Worst: S4)</span>
+</div>
+</div>
+</div>
+<!-- Second Row Visualizations: Energy Degradation Delta & 95% Bootstrap CI Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- Degradation / Energy Cost Shift Relative to Normal - Col 5 -->
+<div class="lg:col-span-5 rounded-xl bg-surface-container p-space-lg shadow-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Cost Inflation Impact</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-code-md text-body-sm text-primary">Δ Cost vs S1</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">Energy Cost Shift Relative to Normal</div>
+<p class="font-body-sm text-body-sm text-outline mt-1">Dollar increase in operating battery cycle costs across perturbation regimes.</p>
+</div>
+<!-- Micro Visual SVG Delta Bar -->
+<div class="my-space-md flex flex-col gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface">S2: Unseen Random Drift</span>
+<span class="text-primary font-code-md">+$5.72 / ep (+13.5%)</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 25%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface">S3: Price Spike ($0.85/kWh)</span>
+<span class="text-primary font-code-md">+$19.02 / ep (+45.1%)</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 78%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface">S4: Demand Swings (±50%)</span>
+<span class="text-primary font-code-md">+$26.27 / ep (+62.3%)</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 95%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface">S5: Initial Low SOC (15%)</span>
+<span class="text-primary font-code-md">+$12.12 / ep (+28.7%)</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 48%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface">S6: Initial High SOC (95%)</span>
+<span class="text-tertiary font-code-md">-$5.38 / ep (-12.7%)</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 22%"></div>
+</div>
+</div>
+</div>
+<div class="p-space-sm rounded bg-surface-container-low flex items-center justify-between font-code-md text-body-sm">
+<span class="text-outline">Classical MLP Inflation:</span>
+<span class="text-error font-medium">+$41.80 under S3 (2.2x worse)</span>
+</div>
+</div>
+<!-- Paired Statistical Comparison & 95% Bootstrap CI - Col 7 -->
+<div class="lg:col-span-7 rounded-xl bg-surface-container p-space-lg shadow-lg flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-sm">
+<div>
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Inference Rigor</div>
+<div class="font-headline-md text-headline-md text-on-surface">Paired Comparison & 95% Bootstrap CI</div>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">Quantum vs Classical Neural Policy (Δ Reward = R_quantum - R_classical)</p>
+</div>
+<div class="flex items-center gap-1.5 px-space-sm py-1 rounded bg-tertiary/10 text-tertiary font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+          Statistically Significant
+        </div>
+</div>
+<!-- Win / Loss / Tie Split Visual Bar -->
+<div class="my-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-primary font-medium">Quantum Wins: 68% (408 trials)</span>
+<span class="text-outline">Ties: 8% (48 trials)</span>
+<span class="text-secondary font-medium">Classical Wins: 24% (144 trials)</span>
+</div>
+<div class="h-3 w-full rounded-full overflow-hidden flex bg-surface-container-high">
+<div class="h-full bg-primary" style="width: 68%"></div>
+<div class="h-full bg-outline-variant" style="width: 8%"></div>
+<div class="h-full bg-secondary" style="width: 24%"></div>
+</div>
+</div>
+<!-- 95% Bootstrap CI Graphic -->
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col gap-space-md">
+<div class="flex items-center justify-between font-code-md text-body-sm">
+<div class="flex items-center gap-space-sm">
+<span class="text-outline">Mean Δ:</span>
+<span class="text-primary font-medium text-headline-sm font-headline-sm">+14.3 pts</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="text-outline">Median Δ:</span>
+<span class="text-on-surface font-medium text-headline-sm font-headline-sm">+12.8 pts</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="text-outline">95% CI:</span>
+<span class="text-tertiary font-medium font-code-md">[+8.4, +20.1]</span>
+</div>
+</div>
+<!-- SVG Bootstrap Forest / Interval Line -->
+<div class="relative h-14 w-full">
+<svg class="w-full h-full" fill="none" viewbox="0 0 500 50">
+<!-- Zero reference line -->
+<line class="text-outline-variant" stroke="currentColor" stroke-dasharray="2 2" x1="100" x2="100" y1="10" y2="40"></line>
+<text class="text-outline font-code-md text-[10px]" fill="currentColor" text-anchor="middle" x="100" y="48">Δ=0 (Null)</text>
+<!-- Distribution axis line -->
+<line class="text-outline-variant/60" stroke="currentColor" stroke-width="2" x1="30" x2="470" y1="25" y2="25"></line>
+<!-- CI Bar [+8.4 to +20.1] mapped to coordinates -->
+<rect class="fill-primary/30" height="8" rx="4" width="160" x="220" y="21"></rect>
+<line class="text-tertiary" stroke="currentColor" stroke-width="2.5" x1="220" x2="220" y1="17" y2="33"></line>
+<line class="text-tertiary" stroke="currentColor" stroke-width="2.5" x1="380" x2="380" y1="17" y2="33"></line>
+<!-- Mean Point -->
+<circle class="fill-primary stroke-background" cx="295" cy="25" r="6" stroke-width="2"></circle>
+<!-- Text markers -->
+<text class="text-tertiary font-code-md text-[10px]" fill="currentColor" text-anchor="middle" x="220" y="12">+8.4</text>
+<text class="text-primary font-code-md text-[10px] font-medium" fill="currentColor" text-anchor="middle" x="295" y="12">Mean: +14.3</text>
+<text class="text-tertiary font-code-md text-[10px]" fill="currentColor" text-anchor="middle" x="380" y="12">+20.1</text>
+</svg>
+</div>
+</div>
+<!-- Scientific Disclaimer Callout -->
+<div class="mt-space-sm p-space-sm rounded bg-surface-container-high/40 flex items-start gap-space-sm text-body-sm text-outline">
+<span class="material-symbols-outlined text-[18px] text-tertiary shrink-0 mt-0.5">science</span>
+<span>
+<strong class="text-on-surface font-medium">Scientific Disclaimer:</strong> Positive difference indicates Quantum Policy outperformance. Scenarios where the 95% bootstrap confidence interval spans or includes zero are strictly classified and reported as statistically inconclusive.
+        </span>
+</div>
+</div>
+</div>
+<!-- Detailed Data Inspector Table & Interactive Scenario Filter -->
+<div class="rounded-xl bg-surface-container p-space-lg shadow-lg flex flex-col gap-space-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div>
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Granular Diagnostics</div>
+<div class="font-headline-md text-headline-md text-on-surface">Robustness Scenario Inspector & Metric Ledger</div>
+</div>
+<!-- Filter Controls -->
+<div class="flex flex-wrap items-center gap-space-xs bg-surface-container-low p-1 rounded-lg">
+<button class="px-space-md py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-medium transition-all" id="filter-all" onclick="filterScenario('all')">All Scenarios</button>
+<button class="px-space-md py-1 rounded text-outline hover:text-on-surface font-label-sm text-label-sm transition-all" id="filter-s1" onclick="filterScenario('s1')">S1: Baseline</button>
+<button class="px-space-md py-1 rounded text-outline hover:text-on-surface font-label-sm text-label-sm transition-all" id="filter-s3" onclick="filterScenario('s3')">S3: Price Volatility</button>
+<button class="px-space-md py-1 rounded text-outline hover:text-on-surface font-label-sm text-label-sm transition-all" id="filter-s4" onclick="filterScenario('s4')">S4: Demand Volatility</button>
+<button class="px-space-md py-1 rounded text-outline hover:text-on-surface font-label-sm text-label-sm transition-all" id="filter-soc" onclick="filterScenario('soc')">S5 & S6: SOC Stress</button>
+</div>
+</div>
+<!-- The Detailed Table -->
+<div class="overflow-x-auto rounded-lg bg-surface-container-low">
+<table class="w-full text-left font-body-md text-body-md border-collapse">
+<thead>
+<tr class="bg-surface-container-high/60 text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-md px-space-md">Scenario ID</th>
+<th class="py-space-md px-space-md">Policy Model</th>
+<th class="py-space-md px-space-md">Mean Reward (μ ± σ)</th>
+<th class="py-space-md px-space-md">Operating Cost ($)</th>
+<th class="py-space-md px-space-md">End SOC</th>
+<th class="py-space-md px-space-md">Success Rate</th>
+<th class="py-space-md px-space-md">Status Flag</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high/30 font-code-md text-body-sm" id="inspector-body">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container/50 transition-colors" data-group="s1">
+<td class="py-space-md px-space-md font-medium text-on-surface">Scenario 1 (Normal)</td>
+<td class="py-space-md px-space-md text-primary font-label-md">Quantum VQC</td>
+<td class="py-space-md px-space-md text-on-surface">324.60 ± 12.4</td>
+<td class="py-space-md px-space-md text-on-surface">$42.18</td>
+<td class="py-space-md px-space-md text-on-surface">52.4%</td>
+<td class="py-space-md px-space-md text-tertiary">99.0%</td>
+<td class="py-space-md px-space-md"><span class="px-2 py-0.5 rounded bg-tertiary/10 text-tertiary font-label-sm uppercase">Nominal</span></td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container/50 transition-colors" data-group="s1">
+<td class="py-space-md px-space-md text-outline">Scenario 1 (Normal)</td>
+<td class="py-space-md px-space-md text-secondary font-label-md">Classical MLP</td>
+<td class="py-space-md px-space-md text-outline">309.80 ± 18.2</td>
+<td class="py-space-md px-space-md text-outline">$45.30</td>
+<td class="py-space-md px-space-md text-outline">51.1%</td>
+<td class="py-space-md px-space-md text-tertiary">97.0%</td>
+<td class="py-space-md px-space-md"><span class="px-2 py-0.5 rounded bg-tertiary/10 text-tertiary font-label-sm uppercase">Nominal</span></td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container/50 transition-colors" data-group="s3">
+<td class="py-space-md px-space-md font-medium text-on-surface">Scenario 3 (Price Spike)</td>
+<td class="py-space-md px-space-md text-primary font-label-md">Quantum VQC</td>
+<td class="py-space-md px-space-md text-on-surface font-medium">271.40 ± 32.5</td>
+<td class="py-space-md px-space-md text-on-surface">$61.20</td>
+<td class="py-space-md px-space-md text-on-surface">46.2%</td>
+<td class="py-space-md px-space-md text-tertiary">92.0%</td>
+<td class="py-space-md px-space-md"><span class="px-2 py-0.5 rounded bg-primary/20 text-primary font-label-sm uppercase">Quantum Edge</span></td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container/50 transition-colors" data-group="s3">
+<td class="py-space-md px-space-md text-outline">Scenario 3 (Price Spike)</td>
+<td class="py-space-md px-space-md text-secondary font-label-md">Classical MLP</td>
+<td class="py-space-md px-space-md text-outline">214.70 ± 54.1</td>
+<td class="py-space-md px-space-md text-outline">$87.10</td>
+<td class="py-space-md px-space-md text-outline">38.9%</td>
+<td class="py-space-md px-space-md text-outline">74.0%</td>
+<td class="py-space-md px-space-md"><span class="px-2 py-0.5 rounded bg-error-container/20 text-error font-label-sm uppercase">Degraded</span></td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container/50 transition-colors" data-group="s4">
+<td class="py-space-md px-space-md font-medium text-on-surface">Scenario 4 (Demand ±50%)</td>
+<td class="py-space-md px-space-md text-primary font-label-md">Quantum VQC</td>
+<td class="py-space-md px-space-md text-on-surface">258.90 ± 28.1</td>
+<td class="py-space-md px-space-md text-on-surface">$68.45</td>
+<td class="py-space-md px-space-md text-on-surface">41.1%</td>
+<td class="py-space-md px-space-md text-tertiary">89.0%</td>
+<td class="py-space-md px-space-md"><span class="px-2 py-0.5 rounded bg-primary/20 text-primary font-label-sm uppercase">Quantum Edge</span></td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container/50 transition-colors" data-group="s4">
+<td class="py-space-md px-space-md text-outline">Scenario 4 (Demand ±50%)</td>
+<td class="py-space-md px-space-md text-secondary font-label-md">Classical MLP</td>
+<td class="py-space-md px-space-md text-outline">218.10 ± 42.9</td>
+<td class="py-space-md px-space-md text-outline">$82.30</td>
+<td class="py-space-md px-space-md text-outline">32.4%</td>
+<td class="py-space-md px-space-md text-outline">71.0%</td>
+<td class="py-space-md px-space-md"><span class="px-2 py-0.5 rounded bg-error-container/20 text-error font-label-sm uppercase">Degraded</span></td>
+</tr>
+<!-- Row 7 -->
+<tr class="hover:bg-surface-container/50 transition-colors" data-group="soc">
+<td class="py-space-md px-space-md font-medium text-on-surface">Scenario 5 (15% SOC)</td>
+<td class="py-space-md px-space-md text-primary font-label-md">Quantum VQC</td>
+<td class="py-space-md px-space-md text-on-surface">242.00 ± 19.4</td>
+<td class="py-space-md px-space-md text-on-surface">$54.30</td>
+<td class="py-space-md px-space-md text-on-surface">48.2%</td>
+<td class="py-space-md px-space-md text-tertiary">94.0%</td>
+<td class="py-space-md px-space-md"><span class="px-2 py-0.5 rounded bg-tertiary/10 text-tertiary font-label-sm uppercase">Recovered</span></td>
+</tr>
+<!-- Row 8 -->
+<tr class="hover:bg-surface-container/50 transition-colors" data-group="soc">
+<td class="py-space-md px-space-md font-medium text-on-surface">Scenario 6 (95% SOC)</td>
+<td class="py-space-md px-space-md text-primary font-label-md">Quantum VQC</td>
+<td class="py-space-md px-space-md text-on-surface">310.80 ± 14.7</td>
+<td class="py-space-md px-space-md text-on-surface">$36.80</td>
+<td class="py-space-md px-space-md text-on-surface">64.5%</td>
+<td class="py-space-md px-space-md text-tertiary">98.0%</td>
+<td class="py-space-md px-space-md"><span class="px-2 py-0.5 rounded bg-tertiary/10 text-tertiary font-label-sm uppercase">Protected</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Inspector Footer Meta -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pt-space-xs text-outline font-body-sm text-body-sm">
+<div class="flex items-center gap-space-md">
+<span>Displaying validated Monte-Carlo checkpoint: <code class="text-on-surface-variant font-code-md">qrl_chkpt_epoch480.h5</code></span>
+</div>
+<button class="flex items-center gap-1.5 text-primary hover:text-surface-tint font-label-sm text-label-sm uppercase tracking-wider transition-colors">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+        Export Full Bootstrap Samples (.parquet)
+      </button>
+</div>
+</div>
+</div>
+<script>
+  function filterScenario(type) {
+    const rows = document.querySelectorAll('#inspector-body tr');
+    const buttons = ['all', 's1', 's3', 's4', 'soc'];
+    
+    // Toggle active button style
+    buttons.forEach(b => {
+      const btn = document.getElementById('filter-' + b);
+      if (!btn) return;
+      if (b === type) {
+        btn.className = 'px-space-md py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-medium transition-all';
+      } else {
+        btn.className = 'px-space-md py-1 rounded text-outline hover:text-on-surface font-label-sm text-label-sm transition-all';
+      }
+    });
+
+    // Filter table rows
+    rows.forEach(row => {
+      const group = row.getAttribute('data-group');
+      if (type === 'all' || group === type) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+</script>
+<section id="live-project-data" class="mt-8 rounded-xl border border-cyan-400/20 bg-[#171b26] p-6 shadow-lg" data-page="robustness-analysis">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-5"><div><div class="text-xs uppercase tracking-widest text-cyan-300 font-semibold">Connected project data</div><h2 class="text-xl font-semibold text-slate-100 mt-1">Live results from Quantum Battery RL</h2><p class="text-sm text-slate-400 mt-1">Values below are loaded from this project's Flask APIs and result files.</p></div><span id="live-data-status" class="text-xs text-cyan-300">Connecting…</span></div>
+  <div id="live-data-content" class="text-sm text-slate-300">Loading project data…</div>
+</section>
+</main></div><script src="{{ url_for('static', filename='js/telemetry-pages.js') }}"></script></body></html>
