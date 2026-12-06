@@ -20,6 +20,27 @@ class BatteryEnv(gym.Env):
     ):
         super().__init__()
 
+        numeric_parameters = {
+            "capacity": capacity,
+            "max_power": max_power,
+            "initial_soc": initial_soc,
+            "charge_efficiency": charge_efficiency,
+            "discharge_efficiency": discharge_efficiency,
+            "wear_cost": wear_cost,
+            "terminal_penalty_rate": terminal_penalty_rate,
+            "price_noise_std": price_noise_std,
+            "demand_noise_std": demand_noise_std,
+        }
+
+        for name, value in numeric_parameters.items():
+            try:
+                is_finite = np.isfinite(value)
+            except TypeError:
+                is_finite = False
+
+            if not is_finite:
+                raise ValueError(f"{name} must be a finite number.")
+
         if capacity <= 0:
             raise ValueError("capacity must be positive.")
         if max_power <= 0:
@@ -30,6 +51,10 @@ class BatteryEnv(gym.Env):
             raise ValueError("charge_efficiency must be in (0, 1].")
         if not 0 < discharge_efficiency <= 1:
             raise ValueError("discharge_efficiency must be in (0, 1].")
+        if wear_cost < 0:
+            raise ValueError("wear_cost cannot be negative.")
+        if terminal_penalty_rate < 0:
+            raise ValueError("terminal_penalty_rate cannot be negative.")
         if price_noise_std < 0 or demand_noise_std < 0:
             raise ValueError("Noise standard deviations cannot be negative.")
 
