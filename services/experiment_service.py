@@ -42,8 +42,13 @@ class ExperimentService:
         if dataframe.empty:
             return []
 
-        # Replace NaN and infinite values with None for JSON compatibility.
+        # Replace missing and non-finite numeric values with None so Flask
+        # never has to serialize NaN or Infinity into dashboard JSON.
         cleaned = dataframe.astype(object).where(pd.notna(dataframe), None)
+        cleaned = cleaned.replace(
+            [float("inf"), float("-inf")],
+            None,
+        )
         return cleaned.to_dict(orient="records")
 
     @staticmethod
