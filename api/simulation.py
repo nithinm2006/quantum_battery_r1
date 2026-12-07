@@ -182,7 +182,13 @@ def simulation_step():
         }), 400
 
     try:
-        action = int(data["action"])
+        raw_action = data["action"]
+
+        # JSON booleans are Python integers, so reject them explicitly.
+        if isinstance(raw_action, bool) or not isinstance(raw_action, int):
+            raise ValueError("Action must be an integer: 0, 1 or 2.")
+
+        action = raw_action
 
         if action not in (0, 1, 2):
             raise ValueError("Action must be 0, 1 or 2.")
