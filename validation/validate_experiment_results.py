@@ -134,36 +134,65 @@ def validate_csv_files():
     return loaded_data, errors, warnings
 
 
-def validate_numeric_values(dataframes):
-    """Detect infinite values in numeric CSV columns."""
+def inspect_dataframe_integrity(dataframe, filename):
+    """Return integrity errors and warnings for one loaded CSV dataframe."""
 
     errors = []
+    warnings = []
 
-    print("\n[2/4] Checking numeric values...")
+    if dataframe.empty:
+        errors.append(f"CSV is empty: {filename}")
+        return errors, warnings
 
-    for filename, dataframe in dataframes.items():
-        numeric = dataframe.select_dtypes(include=[np.number])
+    duplicate_columns = dataframe.columns[
+        dataframe.columns.duplicated()
+    ].tolist()
 
-        if numeric.empty:
-            continue
+    if duplicate_columns:
+        errors.append(
+            f"{filename} has duplicate columns: {duplicate_columns}"
+        )
 
+    numeric = dataframe.select_dtypes(include=[np.number])
+
+    if not numeric.empty:
         values = numeric.to_numpy(dtype=float)
 
         if np.isinf(values).any():
             errors.append(
                 f"Infinite numeric values found in {filename}"
             )
-            print(f"[FAIL] {filename}: infinite values detected")
-        else:
-            print(f"[PASS] {filename}: no infinite values")
 
-        nan_count = int(numeric.isna().sum().sum())
-
-        if nan_count:
-            print(
-                f"[WARN] {filename}: "
-                f"{nan_count} missing numeric value(s)"
+        missing_count = int(numeric.isna().sum().sum())
+        if missing_count:
+            warnings.append(
+                f"{filename} contains {missing_count} missing numeric value(s)"
             )
+
+    return errors, warnings
+
+
+def validate_numeric_values(dataframes):
+    """Detect infinite values and report missing numeric values."""
+
+    errors = []
+
+    print("\n[2/4] Checking numeric values...")
+
+    for filename, dataframe in dataframes.items():
+        dataframe_errors, dataframe_warnings = (
+            inspect_dataframe_integrity(dataframe, filename)
+        )
+        errors.extend(dataframe_errors)
+
+        if dataframe_errors:
+            for error in dataframe_errors:
+                print(f"[FAIL] {error}")
+        else:
+            print(f"[PASS] {filename}: no integrity errors")
+
+        for warning in dataframe_warnings:
+            print(f"[WARN] {warning}")
 
     return errors
 
