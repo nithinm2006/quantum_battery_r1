@@ -21,6 +21,11 @@ current_observation = None
 
 episode_reward = 0.0
 total_energy_cost = 0.0
+total_charge_energy = 0.0
+total_discharge_energy = 0.0
+total_battery_throughput = 0.0
+total_wear_penalty = 0.0
+total_terminal_penalty = 0.0
 episode_steps = 0
 last_info = None
 is_finished = False
@@ -94,6 +99,11 @@ def get_state():
         "max_power": float(env.max_power),
         "episode_reward": float(episode_reward),
         "total_energy_cost": float(total_energy_cost),
+        "total_charge_energy": float(total_charge_energy),
+        "total_discharge_energy": float(total_discharge_energy),
+        "total_battery_throughput": float(total_battery_throughput),
+        "total_wear_penalty": float(total_wear_penalty),
+        "total_terminal_penalty": float(total_terminal_penalty),
         "episode_steps": episode_steps,
         "is_finished": is_finished,
         "last_action": last_info["action"] if last_info else None,
@@ -105,6 +115,9 @@ def execute_action(action):
     """Execute an action and update the shared simulation state."""
     global current_observation
     global episode_reward, total_energy_cost
+    global total_charge_energy, total_discharge_energy
+    global total_battery_throughput, total_wear_penalty
+    global total_terminal_penalty
     global episode_steps, last_info, is_finished
 
     observation, reward, terminated, truncated, info = env.step(action)
@@ -112,6 +125,11 @@ def execute_action(action):
     current_observation = observation
     episode_reward += float(reward)
     total_energy_cost += float(info["energy_cost"])
+    total_charge_energy += float(info["charge_energy"])
+    total_discharge_energy += float(info["discharge_energy"])
+    total_battery_throughput += float(info["throughput"])
+    total_wear_penalty += float(info["wear_penalty"])
+    total_terminal_penalty += float(info["terminal_penalty"])
     episode_steps += 1
     is_finished = bool(terminated or truncated)
 
@@ -141,6 +159,9 @@ def action_name(action):
 def start_simulation():
     global env, current_observation
     global episode_reward, total_energy_cost
+    global total_charge_energy, total_discharge_energy
+    global total_battery_throughput, total_wear_penalty
+    global total_terminal_penalty
     global episode_steps, last_info, is_finished
 
     data = request.get_json(silent=True) or {}
@@ -160,6 +181,11 @@ def start_simulation():
 
         episode_reward = 0.0
         total_energy_cost = 0.0
+        total_charge_energy = 0.0
+        total_discharge_energy = 0.0
+        total_battery_throughput = 0.0
+        total_wear_penalty = 0.0
+        total_terminal_penalty = 0.0
         episode_steps = 0
         last_info = None
         is_finished = False
@@ -296,6 +322,9 @@ def simulation_state():
 def reset_simulation():
     global current_observation
     global episode_reward, total_energy_cost
+    global total_charge_energy, total_discharge_energy
+    global total_battery_throughput, total_wear_penalty
+    global total_terminal_penalty
     global episode_steps, last_info, is_finished
 
     if env is None:
@@ -310,6 +339,11 @@ def reset_simulation():
 
     episode_reward = 0.0
     total_energy_cost = 0.0
+    total_charge_energy = 0.0
+    total_discharge_energy = 0.0
+    total_battery_throughput = 0.0
+    total_wear_penalty = 0.0
+    total_terminal_penalty = 0.0
     episode_steps = 0
     last_info = None
     is_finished = False
