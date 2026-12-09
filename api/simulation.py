@@ -42,7 +42,26 @@ def load_quantum_policy():
         )
 
     policy = QuantumPolicy()
-    weights = np.load(QUANTUM_WEIGHTS_PATH, allow_pickle=False)
+
+    try:
+        weights = np.load(QUANTUM_WEIGHTS_PATH, allow_pickle=False)
+    except (OSError, EOFError, ValueError) as error:
+        raise ValueError(
+            f"Quantum checkpoint is unreadable or corrupted: {error}"
+        ) from error
+
+    expected_shape = policy.weights.shape
+    if weights.shape != expected_shape:
+        raise ValueError(
+            f"Quantum checkpoint has shape {weights.shape}; "
+            f"expected {expected_shape}."
+        )
+
+    if not np.all(np.isfinite(weights)):
+        raise ValueError(
+            "Quantum checkpoint contains non-finite weights."
+        )
+
     policy.set_weights(weights)
 
     quantum_policy = policy
