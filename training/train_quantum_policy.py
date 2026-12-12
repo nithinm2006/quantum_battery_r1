@@ -156,6 +156,70 @@ def save_checkpoint(
     temporary_path.replace(CHECKPOINT_PATH)
 
 
+def validate_training_checkpoint(checkpoint, expected_shape):
+    """Validate checkpoint structure and numeric state before resuming."""
+
+    required = {
+        "weights",
+        "iteration",
+        "best_weights",
+        "best_reward",
+        "rng_state",
+        "history",
+    }
+    missing = sorted(required - set(checkpoint))
+    if missing:
+        raise ValueError(
+            f"Training checkpoint is missing required fields: {missing}"
+        )
+
+    weights = np.asarray(checkpoint["weights"], dtype=float)
+    best_weights = np.asarray(checkpoint["best_weights"], dtype=float)
+
+    if weights.shape != tuple(expected_shape):
+        raise ValueError(
+            f"Training checkpoint weights have shape {weights.shape}; "
+            f"expected {tuple(expected_shape)}."
+        )
+    if best_weights.shape != tuple(expected_shape):
+        raise ValueError(
+            f"Training checkpoint best_weights have shape "
+            f"{best_weights.shape}; expected {tuple(expected_shape)}."
+        )
+    if not np.all(np.isfinite(weights)):
+        raise ValueError("Training checkpoint weights contain non-finite values.")
+    if not np.all(np.isfinite(best_weights)):
+        raise ValueError(
+            "Training checkpoint best_weights contain non-finite values."
+        )
+
+    iteration = checkpoint["iteration"]
+    if isinstance(iteration, bool) or not isinstance(iteration, int) or iteration < 0:
+        raise ValueError("Training checkpoint iteration must be a non-negative integer.")
+
+    try:
+        best_reward = float(checkpoint["best_reward"])
+    except (TypeError, ValueError) as error:
+        raise ValueError("Training checkpoint best_reward must be numeric.") from error
+    if not np.isfinite(best_reward):
+        raise ValueError("Training checkpoint best_reward must be finite.")
+
+    if not isinstance(checkpoint["history"], list):
+        raise ValueError("Training checkpoint history must be a list.")
+    if not isinstance(checkpoint["rng_state"], dict):
+        raise ValueError("Training checkpoint rng_state must be an object.")
+
+    try:
+        probe_rng = np.random.default_rng()
+        probe_rng.bit_generator.state = checkpoint["rng_state"]
+    except (TypeError, ValueError, KeyError) as error:
+        raise ValueError(
+            f"Training checkpoint RNG state is invalid: {error}"
+        ) from error
+
+    return checkpoint
+
+
 def load_checkpoint():
     """Load saved training state."""
     if not CHECKPOINT_PATH.exists():
@@ -163,12 +227,21 @@ def load_checkpoint():
             f"No checkpoint found at: {CHECKPOINT_PATH}"
         )
 
-    with np.load(CHECKPOINT_PATH, allow_pickle=False) as data:
-        checkpoint_data = json.loads(
-            str(data["checkpoint_json"].item())
-        )
+    try:
+        with np.load(CHECKPOINT_PATH, allow_pickle=False) as data:
+            checkpoint_data = json.loads(
+                str(data["checkpoint_json"].item())
+            )
+    except (OSError, EOFError, ValueError, KeyError, json.JSONDecodeError) as error:
+        raise ValueError(
+            f"Training checkpoint is corrupted or unreadable: {error}"
+        ) from error
 
-    return checkpoint_data
+    expected_shape = QuantumPolicy().weights.shape
+    return validate_training_checkpoint(
+        checkpoint_data,
+        expected_shape,
+    )
 
 
 def train_quantum_policy(
