@@ -304,6 +304,44 @@ def quantum_auto_step():
         }), 500
 
 
+@simulation_bp.route("/api/simulation/summary", methods=["GET"])
+def simulation_summary():
+    """Return cumulative metrics for the active battery episode."""
+    if env is None:
+        return jsonify({
+            "status": "error",
+            "message": "No active simulation. Start one first."
+        }), 400
+
+    summary = {
+        "episode_steps": int(episode_steps),
+        "episode_complete": bool(is_finished),
+        "episode_reward": float(episode_reward),
+        "total_energy_cost": float(total_energy_cost),
+        "total_charge_energy": float(total_charge_energy),
+        "total_discharge_energy": float(total_discharge_energy),
+        "total_battery_throughput": float(total_battery_throughput),
+        "total_wear_penalty": float(total_wear_penalty),
+        "total_terminal_penalty": float(total_terminal_penalty),
+        "final_soc": float(env.soc),
+        "final_soc_percentage": float(env.soc / env.capacity * 100),
+        "terminal_soc_met": (
+            bool(last_info["terminal_soc_met"])
+            if is_finished and last_info is not None
+            else None
+        ),
+        "average_reward_per_step": (
+            float(episode_reward / episode_steps)
+            if episode_steps else 0.0
+        ),
+    }
+
+    return jsonify({
+        "status": "success",
+        "summary": summary
+    })
+
+
 @simulation_bp.route("/api/simulation/state", methods=["GET"])
 def simulation_state():
     if env is None:
