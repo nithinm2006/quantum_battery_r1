@@ -1,5 +1,6 @@
 
 import json
+from importlib.metadata import PackageNotFoundError, version
 import platform
 import subprocess
 import sys
@@ -55,6 +56,29 @@ def get_environment_defaults(environment_class):
     return defaults
 
 
+def get_dependency_versions(distributions=None):
+    """Return installed versions for key experiment dependencies."""
+
+    distributions = distributions or {
+        "numpy": "numpy",
+        "gymnasium": "gymnasium",
+        "qiskit": "qiskit",
+        "flask": "flask",
+        "pandas": "pandas",
+        "matplotlib": "matplotlib",
+        "scikit-learn": "scikit-learn",
+    }
+
+    installed = {}
+    for import_name, distribution_name in distributions.items():
+        try:
+            installed[import_name] = version(distribution_name)
+        except PackageNotFoundError:
+            installed[import_name] = None
+
+    return installed
+
+
 def collect_experiment_metadata(
     project_root,
     experiment_config,
@@ -78,6 +102,7 @@ def collect_experiment_metadata(
             "python_version": sys.version,
             "numpy_version": np.__version__,
             "platform": platform.platform(),
+            "dependencies": get_dependency_versions(),
         },
         "configuration": config_values,
         "environment": {
