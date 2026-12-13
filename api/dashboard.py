@@ -45,3 +45,8 @@ def dashboard_ablation():
 @dashboard_bp.route("/api/dashboard/reward-decomposition", methods=["GET"])
 def dashboard_reward_decomposition():
     return jsonify(experiment_service.get_reward_decomposition())
+
+
+@dashboard_bp.route("/api/dashboard/data-status", methods=["GET"])
+def dashboard_data_status():
+    return jsonify(experiment_service.get_dataset_status())

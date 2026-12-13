@@ -64,6 +64,39 @@ class ExperimentService:
         except (TypeError, ValueError):
             return default
 
+    def get_dataset_status(self):
+        """Report availability and basic readability of dashboard datasets."""
+        status = {}
+        for dataset_name, path in self.FILES.items():
+            entry = {
+                "status": "missing",
+                "rows": 0,
+                "columns": 0,
+                "message": "File does not exist.",
+            }
+            if path.exists():
+                try:
+                    dataframe = pd.read_csv(path)
+                    if dataframe.empty:
+                        entry.update({
+                            "status": "empty",
+                            "message": "CSV contains no data rows.",
+                        })
+                    else:
+                        entry.update({
+                            "status": "available",
+                            "rows": int(len(dataframe)),
+                            "columns": int(len(dataframe.columns)),
+                            "message": "CSV loaded successfully.",
+                        })
+                except (OSError, pd.errors.ParserError, UnicodeDecodeError) as error:
+                    entry.update({
+                        "status": "unreadable",
+                        "message": str(error),
+                    })
+            status[dataset_name] = entry
+        return status
+
     def get_agent_ranking(self):
         """Return performance ranking of all evaluated agents."""
         df = self._load_csv(self.FILES["agent_ranking"])
