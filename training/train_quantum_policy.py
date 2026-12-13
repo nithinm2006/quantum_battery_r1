@@ -244,6 +244,38 @@ def load_checkpoint():
     )
 
 
+def validate_training_parameters(
+    iterations,
+    episodes_per_estimate,
+    seed,
+    learning_rate,
+    perturbation,
+):
+    """Reject invalid training settings before starting a training run."""
+    integer_parameters = {
+        "iterations": iterations,
+        "episodes_per_estimate": episodes_per_estimate,
+        "seed": seed,
+    }
+    for name, value in integer_parameters.items():
+        if isinstance(value, bool) or not isinstance(value, (int, np.integer)):
+            raise ValueError(f"{name} must be an integer.")
+        if value < (0 if name == "seed" else 1):
+            qualifier = "non-negative" if name == "seed" else "positive"
+            raise ValueError(f"{name} must be a {qualifier} integer.")
+
+    for name, value in {
+        "learning_rate": learning_rate,
+        "perturbation": perturbation,
+    }.items():
+        try:
+            numeric_value = float(value)
+        except (TypeError, ValueError) as error:
+            raise ValueError(f"{name} must be a finite positive number.") from error
+        if not np.isfinite(numeric_value) or numeric_value <= 0:
+            raise ValueError(f"{name} must be a finite positive number.")
+
+
 def train_quantum_policy(
     iterations=TRAINING_ITERATIONS,
     episodes_per_estimate=EPISODES_PER_ESTIMATE,
@@ -258,14 +290,13 @@ def train_quantum_policy(
     When resume=True, training continues from the saved checkpoint.
     The iterations argument is the total target iteration count.
     """
-    if iterations < 1:
-        raise ValueError("iterations must be positive.")
-    if episodes_per_estimate < 1:
-        raise ValueError("episodes_per_estimate must be positive.")
-    if learning_rate <= 0:
-        raise ValueError("learning_rate must be positive.")
-    if perturbation <= 0:
-        raise ValueError("perturbation must be positive.")
+    validate_training_parameters(
+        iterations,
+        episodes_per_estimate,
+        seed,
+        learning_rate,
+        perturbation,
+    )
 
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
