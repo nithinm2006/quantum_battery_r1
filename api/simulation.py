@@ -34,6 +34,15 @@ is_finished = False
 quantum_policy = None
 
 
+def validate_simulation_seed(seed):
+    """Accept only non-negative integer seeds (or None for random seeding)."""
+    if seed is None:
+        return None
+    if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0:
+        raise ValueError("Seed must be a non-negative integer or null.")
+    return seed
+
+
 def load_quantum_policy():
     """Load the best trained Quantum Policy checkpoint."""
     global quantum_policy
@@ -177,7 +186,9 @@ def start_simulation():
             initial_soc=initial_soc
         )
 
-        current_observation, info = env.reset(seed=data.get("seed"))
+        current_observation, info = env.reset(
+            seed=validate_simulation_seed(data.get("seed"))
+        )
 
         episode_reward = 0.0
         total_energy_cost = 0.0
@@ -373,7 +384,15 @@ def reset_simulation():
 
     data = request.get_json(silent=True) or {}
 
-    current_observation, info = env.reset(seed=data.get("seed"))
+    try:
+        seed = validate_simulation_seed(data.get("seed"))
+        current_observation, info = env.reset(seed=seed)
+    except (TypeError, ValueError) as error:
+        return jsonify({
+            "status": "error",
+            "message": str(error)
+        }), 400
+
 
     episode_reward = 0.0
     total_energy_cost = 0.0
