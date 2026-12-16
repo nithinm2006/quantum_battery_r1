@@ -43,6 +43,16 @@ def validate_simulation_seed(seed):
     return seed
 
 
+def get_json_object():
+    """Return the request JSON body as an object, rejecting arrays/scalars."""
+    data = request.get_json(silent=True)
+    if data is None:
+        return {}
+    if not isinstance(data, dict):
+        raise ValueError("Request body must be a JSON object.")
+    return data
+
+
 def load_quantum_policy():
     """Load the best trained Quantum Policy checkpoint."""
     global quantum_policy
@@ -173,9 +183,8 @@ def start_simulation():
     global total_terminal_penalty
     global episode_steps, last_info, is_finished
 
-    data = request.get_json(silent=True) or {}
-
     try:
+        data = get_json_object()
         capacity = float(data.get("capacity", 100.0))
         max_power = float(data.get("max_power", 25.0))
         initial_soc = float(data.get("initial_soc", 0.5))
@@ -229,7 +238,13 @@ def simulation_step():
             "message": "Episode finished. Reset or start a new simulation."
         }), 400
 
-    data = request.get_json(silent=True) or {}
+    try:
+        data = get_json_object()
+    except ValueError as error:
+        return jsonify({
+            "status": "error",
+            "message": str(error)
+        }), 400
 
     if "action" not in data:
         return jsonify({
@@ -382,9 +397,8 @@ def reset_simulation():
             "message": "Start a simulation first."
         }), 400
 
-    data = request.get_json(silent=True) or {}
-
     try:
+        data = get_json_object()
         seed = validate_simulation_seed(data.get("seed"))
         current_observation, info = env.reset(seed=seed)
     except (TypeError, ValueError) as error:
