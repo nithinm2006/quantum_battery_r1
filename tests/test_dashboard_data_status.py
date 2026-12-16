@@ -3,7 +3,6 @@
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 from services.experiment_service import ExperimentService
 from app import create_app
@@ -15,22 +14,33 @@ class DashboardDataStatusTests(unittest.TestCase):
             root = Path(directory)
             missing = root / "missing.csv"
             empty = root / "empty.csv"
+            zero_byte = root / "zero_byte.csv"
             available = root / "available.csv"
             empty.write_text("value\n", encoding="utf-8")
+            zero_byte.write_bytes(b"")
             available.write_text("value\n1\n2\n", encoding="utf-8")
             service = ExperimentService()
             service.FILES = {
                 "missing": missing,
                 "empty": empty,
+                "zero_byte": zero_byte,
                 "available": available,
             }
             result = service.get_dataset_status()
 
         self.assertEqual(result["missing"]["status"], "missing")
         self.assertEqual(result["empty"]["status"], "empty")
+        self.assertEqual(result["zero_byte"]["status"], "empty")
         self.assertEqual(result["available"]["status"], "available")
         self.assertEqual(result["available"]["rows"], 2)
         self.assertEqual(result["available"]["columns"], 1)
+
+    def test_loader_returns_empty_dataframe_for_zero_byte_csv(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "zero.csv"
+            path.write_bytes(b"")
+            dataframe = ExperimentService._load_csv(path)
+        self.assertTrue(dataframe.empty)
 
     def test_reports_unreadable_file(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -52,3 +62,4 @@ class DashboardDataStatusTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

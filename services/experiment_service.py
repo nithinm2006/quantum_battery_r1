@@ -32,6 +32,9 @@ class ExperimentService:
 
         try:
             return pd.read_csv(path)
+        except pd.errors.EmptyDataError:
+            # A zero-byte CSV has no rows or header; treat it as unavailable data.
+            return pd.DataFrame()
         except (OSError, pd.errors.ParserError, UnicodeDecodeError) as error:
             print(f"Could not read {path.name}: {error}")
             return pd.DataFrame()
@@ -89,6 +92,11 @@ class ExperimentService:
                             "columns": int(len(dataframe.columns)),
                             "message": "CSV loaded successfully.",
                         })
+                except pd.errors.EmptyDataError:
+                    entry.update({
+                        "status": "empty",
+                        "message": "CSV file is empty and contains no header or data rows.",
+                    })
                 except (OSError, pd.errors.ParserError, UnicodeDecodeError) as error:
                     entry.update({
                         "status": "unreadable",
