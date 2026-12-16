@@ -34,11 +34,25 @@ class QuantumPolicy:
     }
 
     def __init__(self, n_qubits=4, n_layers=2, seed=42):
+        for name, value in (("n_qubits", n_qubits), ("n_layers", n_layers)):
+            if isinstance(value, bool) or not isinstance(value, (int, np.integer)):
+                raise ValueError(f"{name} must be an integer.")
+
         if n_qubits < 2:
             raise ValueError("QuantumPolicy requires at least 2 qubits.")
 
         if n_layers < 1:
             raise ValueError("n_layers must be at least 1.")
+
+        if seed is not None:
+            if isinstance(seed, bool) or not isinstance(seed, (int, np.integer)):
+                raise ValueError("seed must be a non-negative integer or None.")
+            if seed < 0:
+                raise ValueError("seed must be a non-negative integer or None.")
+
+        n_qubits = int(n_qubits)
+        n_layers = int(n_layers)
+        seed = None if seed is None else int(seed)
 
         self.n_qubits = n_qubits
         self.n_layers = n_layers
