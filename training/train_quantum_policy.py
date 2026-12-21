@@ -204,8 +204,28 @@ def validate_training_checkpoint(checkpoint, expected_shape):
     if not np.isfinite(best_reward):
         raise ValueError("Training checkpoint best_reward must be finite.")
 
-    if not isinstance(checkpoint["history"], list):
+    history = checkpoint["history"]
+    if not isinstance(history, list):
         raise ValueError("Training checkpoint history must be a list.")
+
+    previous_iteration = 0
+    for index, record in enumerate(history):
+        if not isinstance(record, dict):
+            raise ValueError(
+                f"Training checkpoint history entry {index} must be an object."
+            )
+        record_iteration = record.get("iteration")
+        if (
+            isinstance(record_iteration, bool)
+            or not isinstance(record_iteration, int)
+            or record_iteration <= previous_iteration
+            or record_iteration > iteration
+        ):
+            raise ValueError(
+                f"Training checkpoint history entry {index} has an invalid iteration."
+            )
+        previous_iteration = record_iteration
+
     if not isinstance(checkpoint["rng_state"], dict):
         raise ValueError("Training checkpoint rng_state must be an object.")
 
