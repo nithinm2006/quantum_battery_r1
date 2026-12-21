@@ -166,6 +166,22 @@ def execute_action(action):
     }
 
 
+def validate_action_probabilities(probabilities):
+    """Validate the quantum policy output before selecting an action."""
+    values = np.asarray(probabilities, dtype=float)
+    if values.shape != (3,):
+        raise ValueError(
+            f"Quantum policy must return 3 action probabilities; got {values.shape}."
+        )
+    if not np.all(np.isfinite(values)):
+        raise ValueError("Quantum policy probabilities must be finite.")
+    if np.any(values < 0.0) or np.any(values > 1.0):
+        raise ValueError("Quantum policy probabilities must be between 0 and 1.")
+    if not np.isclose(float(values.sum()), 1.0, rtol=1e-6, atol=1e-8):
+        raise ValueError("Quantum policy probabilities must sum to 1.")
+    return values
+
+
 def action_name(action):
     return {
         0: "Charge",
@@ -300,8 +316,8 @@ def quantum_auto_step():
         policy = load_quantum_policy()
 
         # Get probabilities from the trained quantum circuit.
-        probabilities = policy.action_probabilities(
-            current_observation
+        probabilities = validate_action_probabilities(
+            policy.action_probabilities(current_observation)
         )
 
         # Deterministic action selection.
