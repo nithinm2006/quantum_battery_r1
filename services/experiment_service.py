@@ -75,10 +75,20 @@ class ExperimentService:
                 "status": "missing",
                 "rows": 0,
                 "columns": 0,
+                "file_size_bytes": None,
+                "modified_at_utc": None,
                 "message": "File does not exist.",
             }
             if path.exists():
                 try:
+                    file_stat = path.stat()
+                    entry.update({
+                        "file_size_bytes": int(file_stat.st_size),
+                        "modified_at_utc": (
+                            pd.Timestamp(file_stat.st_mtime, unit="s", tz="UTC")
+                            .isoformat()
+                        ),
+                    })
                     dataframe = pd.read_csv(path)
                     if dataframe.empty:
                         entry.update({
