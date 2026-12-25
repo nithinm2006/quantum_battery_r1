@@ -226,6 +226,47 @@ def validate_training_checkpoint(checkpoint, expected_shape):
             )
         previous_iteration = record_iteration
 
+        numeric_history_fields = (
+            "reward_plus",
+            "reward_minus",
+            "gradient_estimate_norm",
+            "training_reward",
+            "validation_reward",
+            "best_validation_reward",
+            "energy_cost",
+            "wear_penalty",
+            "terminal_penalty",
+            "final_soc",
+        )
+        for field in numeric_history_fields:
+            if field not in record:
+                continue
+            value = record[field]
+            if isinstance(value, bool):
+                raise ValueError(
+                    f"Training checkpoint history entry {index} field "
+                    f"'{field}' must be a finite number."
+                )
+            try:
+                numeric_value = float(value)
+            except (TypeError, ValueError) as error:
+                raise ValueError(
+                    f"Training checkpoint history entry {index} field "
+                    f"'{field}' must be a finite number."
+                ) from error
+            if not np.isfinite(numeric_value):
+                raise ValueError(
+                    f"Training checkpoint history entry {index} field "
+                    f"'{field}' must be a finite number."
+                )
+
+        for field in ("is_best_policy", "terminal_soc_met"):
+            if field in record and not isinstance(record[field], bool):
+                raise ValueError(
+                    f"Training checkpoint history entry {index} field "
+                    f"'{field}' must be a boolean."
+                )
+
     if not isinstance(checkpoint["rng_state"], dict):
         raise ValueError("Training checkpoint rng_state must be an object.")
 
