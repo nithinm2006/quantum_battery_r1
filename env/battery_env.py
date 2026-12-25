@@ -165,8 +165,10 @@ class BatteryEnv(gym.Env):
                 "Episode has ended. Call reset() before step()."
             )
 
-        if not self.action_space.contains(action):
-            raise ValueError("Invalid action. Use 0, 1 or 2.")
+        # bool is a subclass of int, so Gymnasium may otherwise accept
+        # True/False as actions 1/0. Reject booleans explicitly.
+        if isinstance(action, (bool, np.bool_)) or not self.action_space.contains(action):
+            raise ValueError("Invalid action. Use integer action 0, 1 or 2.")
 
         hour = self.current_step
 
