@@ -53,6 +53,25 @@ def get_json_object():
     return data
 
 
+def validate_simulation_config(data):
+    """Validate numeric simulation settings before constructing the environment."""
+    defaults = {
+        "capacity": 100.0,
+        "max_power": 25.0,
+        "initial_soc": 0.5,
+    }
+    validated = {}
+    for name, default in defaults.items():
+        value = data.get(name, default)
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"{name} must be a finite number.")
+        numeric_value = float(value)
+        if not np.isfinite(numeric_value):
+            raise ValueError(f"{name} must be a finite number.")
+        validated[name] = numeric_value
+    return validated
+
+
 def load_quantum_policy():
     """Load the best trained Quantum Policy checkpoint."""
     global quantum_policy
@@ -201,15 +220,9 @@ def start_simulation():
 
     try:
         data = get_json_object()
-        capacity = float(data.get("capacity", 100.0))
-        max_power = float(data.get("max_power", 25.0))
-        initial_soc = float(data.get("initial_soc", 0.5))
+        config = validate_simulation_config(data)
 
-        env = BatteryEnv(
-            capacity=capacity,
-            max_power=max_power,
-            initial_soc=initial_soc
-        )
+        env = BatteryEnv(**config)
 
         current_observation, info = env.reset(
             seed=validate_simulation_seed(data.get("seed"))
